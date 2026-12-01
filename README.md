@@ -8,7 +8,8 @@ A Next.js version of the same endpoint is kept outside this folder in `extras/` 
 
 ## How it is connected
 - The existing Contact form is unchanged visually. It posts Name, Email, Phone, Subject and Message to `/api/contact`
-  (set by `const CONTACT_API="/api/contact"` in index.html).
+  (set by `const CONTACT_API="/api/contact"` in index.html). Leave this value as it is everywhere, including the claude.ai copy:
+  where there is no email service (claude.ai), the form says the email service couldn't be reached and gives the email address instead.
 - `api/contact.js` validates, then calls Resend: `to` is fixed to thatomakhafola@gmail.com, `reply_to` is the visitor's
   email, and name, email, phone, subject and message are in the body. Success is only reported when Resend returns an id.
 - The key is only the `RESEND_API_KEY` environment variable. It is never in the page, the repository or the browser.
@@ -23,9 +24,14 @@ A Next.js version of the same endpoint is kept outside this folder in `extras/` 
    Check Gmail (and Spam the first time). Press Reply: it is addressed to the sender.
 Optional: verify your own domain in Resend, then add `CONTACT_FROM` = `Thato Portfolio <contact@yourdomain.com>`.
 
+## Check the connection (safe, sends nothing)
+Open https://thato-portfolio-ebon.vercel.app/api/contact in a browser. It shows `"configured": true` when Vercel can see
+`RESEND_API_KEY`, and `"keyLooksValid": true` when it starts with `re_`. The key itself is never shown.
+If a message still fails, Vercel > Project > Logs shows Resend's exact reason (the key is never logged).
+
 ## Test before launch
 In this folder create `.env` with `RESEND_API_KEY=re_...`, run `npx vercel dev`, open http://localhost:3000.
 
 ## Editing later
-The case-study editor only works inside claude.ai. After editing there, copy the new portfolio.html over index.html
-and change `const CONTACT_API=""` to `const CONTACT_API="/api/contact"`.
+The case-study editor only works inside claude.ai. After editing there, copy the new page over index.html.
+No other change is needed: `CONTACT_API` stays `"/api/contact"`.

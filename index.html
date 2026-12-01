@@ -346,6 +346,7 @@ html.cur-on input:not([type=file]):not([type=checkbox]):not([type=range]),html.c
 <script type="application/json" id="media-data">{}</script>
 <script>
 const CONTACT_API="/api/contact";
+const NO_API="Sorry, your message could not be sent. The email service couldn’t be reached. Please try again, or email thatomakhafola@gmail.com directly.";
 function flash(m){}
 const CATN={digital:"Digital Design",motion:"Motion Graphics",branding:"Branding",print:"Print Design",social:"Social Media Design"};
 const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
@@ -553,12 +554,13 @@ el.setAttribute("aria-invalid",!!m);document.getElementById("e-"+k).textContent=
 if(bad)return;
 const d=new FormData(f);btn.disabled=true;btn.textContent="Sending\u2026";
 const fail=t=>{show(t||"Sorry, your message could not be sent. Please try again.","err");btn.disabled=false;btn.textContent=lab};
-if(!CONTACT_API){fail("Sorry, your message could not be sent. The contact form is not connected to the email service.");return}
+if(!CONTACT_API){fail(NO_API);return}
 const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
 fetch(CONTACT_API,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.get("name"),email:d.get("email"),phone:d.get("phone")||"",subject:d.get("subject"),message:d.get("message"),_honey:d.get("_honey")||""})})
 .then(r=>r.json().catch(()=>({})).then(j=>({r,j}))).then(({r,j})=>{clearTimeout(to);
 if(r.ok&&j&&j.ok===true){f.reset();btn.disabled=false;btn.textContent=lab;show("Thank you for your message. It has been sent.","ok")}
-else fail((j&&j.error)?"Sorry, your message could not be sent. "+j.error:"")}).catch(e=>{clearTimeout(to);fail(e&&e.name=="AbortError"?"Sorry, your message could not be sent. The request timed out. Please try again.":"Sorry, your message could not be sent. Please try again.")})})}
+else if(!(j&&"ok" in j))fail(NO_API)
+else fail(j.error?"Sorry, your message could not be sent. "+j.error:"")}).catch(e=>{clearTimeout(to);fail(e&&e.name=="AbortError"?"Sorry, your message could not be sent. The request timed out. Please try again.":NO_API)})})}
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
 function route(){if(typeof setMenu=="function")setMenu(false);const h=location.hash.slice(1)||"home";let n="home";if(!h.startsWith("edit-")){if(ED)clearTimeout(ED.timer);ED=null}
 if(h=="editor"||h.startsWith("edit-")){n="work";editorRoute(h)}
