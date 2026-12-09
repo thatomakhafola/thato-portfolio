@@ -107,7 +107,7 @@ footer h2{margin-bottom:28px}footer h4{margin:0 0 8px;font-size:.75rem;letter-sp
 .tile{margin:0;display:block;cursor:pointer}
 .tile .thumb{aspect-ratio:4/5}.tile .thumb{transition:transform .5s}.tile:hover .thumb{transform:scale(.985)}
 .tile figcaption{display:flex;justify-content:space-between;padding:10px 2px;font-size:.9rem}.tile figcaption span{color:var(--mut)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:48px 0;padding:28px 0;border-block:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:48px 0;padding:28px 0;border-block:1px solid var(--line)}
 .facts b{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:4px}
 .cs h3{font-size:1.5rem;margin:48px 0 12px}.cs p{max-width:680px;color:var(--mut)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.gal .thumb:first-child{grid-column:1/-1;aspect-ratio:16/8}
@@ -329,6 +329,34 @@ html.cur-on input:not([type=file]):not([type=checkbox]):not([type=range]),html.c
 .proj .blk::after,.tile .thumb::after{opacity:1!important;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
 .bt,.tile .thumb i{opacity:1;transform:none;align-items:flex-start;justify-content:flex-end;text-align:left;padding:18px}
 }
+/* mixed image + video gallery */
+.bmx{display:grid;gap:clamp(12px,1.6vw,24px);align-items:start;margin:0 0 clamp(12px,1.6vw,24px)}
+.bmx.full,.bmx.narrow{grid-template-columns:minmax(0,1fr)}.bmx.narrow{max-width:760px;margin-inline:auto}
+.bmx.two{grid-template-columns:repeat(2,minmax(0,1fr))}.bmx.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mi{margin:0;min-width:0}.mi img{width:100%;height:auto;display:block;background:var(--soft2)}
+.mi video{width:100%;height:auto;max-height:85vh;display:block;object-fit:contain;background:#000}
+.mi.por video{width:auto;max-width:100%;margin-inline:auto}
+@media (max-width:860px){.bmx.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bmx.two,.bmx.three{grid-template-columns:minmax(0,1fr)}}
+.it video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;display:block}.vb{display:block;font-size:.72rem;padding:6px 8px 0;color:var(--mut)}.bm0{color:var(--mut);font-size:.9rem;margin:4px 0 12px}
+/* Vimeo video gallery */
+.vg{display:grid;gap:clamp(16px,2vw,32px);margin:0 0 clamp(16px,2vw,32px)}.vg.full{grid-template-columns:minmax(0,1fr)}.vg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vmi{margin:0;min-width:0}.vmo{position:relative;width:100%;background:#0E0E0E;overflow:hidden}.vmo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vpor .vmo{width:min(100%,calc(80vh * var(--ar)));margin-inline:auto}
+.vmi figcaption{font-family:"Outfit","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:.95rem;margin-top:12px;color:inherit}
+@media (max-width:640px){.vg.two{grid-template-columns:minmax(0,1fr)}}
+.vadd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin:10px 0 14px}.vadd .fi,.vf .fi{margin:0}
+@media (max-width:700px){.vadd{grid-template-columns:minmax(0,1fr)}}
+.vig{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.vit .vme{display:block;margin:0}.vit .vme figcaption{display:none}.vit .vme.vpor .vmo{width:min(100%,calc(240px * var(--ar)))}.vpor figcaption{text-align:center}.vf{display:grid;gap:6px;padding:8px}.vl{display:flex;gap:6px}.vl .fi{flex:1;min-width:0;font-size:.8rem}
+.ig .vit{grid-column:1/-1}
+/* project headings: brand bold, campaign medium, category light (same colour) */
+.bt b,.tile .thumb i b{font-weight:700;font-size:clamp(1.05rem,1.6vw,1.4rem);line-height:1.2}
+.bt .hc,.tile .thumb i .hc{display:block;font-family:var(--hf);font-weight:500;font-size:clamp(.92rem,1.25vw,1.12rem);line-height:1.25;letter-spacing:-.01em;margin-top:4px}
+.bt em,.tile .thumb i em{font-family:"Outfit","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:.88rem;letter-spacing:.01em;text-transform:none;opacity:1;margin-top:6px}
+.tile figcaption{display:block;padding:12px 2px;line-height:1.3}
+.tile figcaption b{display:block;font-family:var(--hf);font-weight:700;font-size:1rem}
+.tile figcaption .hc,.dk .tile figcaption .hc{display:block;font-family:var(--hf);font-weight:500;font-size:.92rem;color:inherit;margin-top:2px}
+.tile figcaption em{display:block;font-style:normal;font-weight:300;font-size:.85rem;margin-top:3px}
 .fm{margin-top:18px;padding:14px 18px;border:1px solid;border-radius:6px;font-size:.95rem;line-height:1.5}
 .fm.fm-ok{border-color:#4CAF73;background:rgba(76,175,115,.08);color:#2E7D4F}
 .fm.fm-err{border-color:#C0392B;background:rgba(192,57,43,.06);color:#A93226}
@@ -346,19 +374,108 @@ html.cur-on input:not([type=file]):not([type=checkbox]):not([type=range]),html.c
 <script type="application/json" id="media-data">{}</script>
 <script>
 const CONTACT_API="/api/contact";
+const LIVE_CONTACT="https://thato-portfolio-ebon.vercel.app/#contact";
+const IN_PREVIEW=!!window.claude||/(^|\.)claude\.ai$|claudeusercontent/.test(location.hostname);
+const PREVIEW_NOTE=`This is a preview copy of the site, so messages can’t be sent from here. <a class="more" href="${LIVE_CONTACT}" target="_blank" rel="noopener">Open the live Contact page</a> or email thatomakhafola@gmail.com.`;
 const NO_API="Sorry, your message could not be sent. The email service couldn’t be reached. Please try again, or email thatomakhafola@gmail.com directly.";
 function flash(m){}
 const CATN={digital:"Digital Design",motion:"Motion Graphics",branding:"Branding",print:"Print Design",social:"Social Media Design"};
 const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
-const P=[{slug:"dis-chem",title:"Dis-Chem",campaign:"I\u2019m Not A Robot",client:"Dis-Chem",cat:"digital",featured:true,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"standard-bank",title:"Standard Bank",campaign:"SB Connect Campaign",client:"Standard Bank",cat:"digital",featured:true,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"makro",title:"Makro",campaign:"Festive Catalogue",client:"Makro",cat:"print",featured:true,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-04",title:"Project 04",campaign:"Placeholder",client:"Massmart",cat:"motion",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-05",title:"Project 05",campaign:"Placeholder",client:"To be added",cat:"branding",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-06",title:"Project 06",campaign:"Placeholder",client:"To be added",cat:"social",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-07",title:"Project 07",campaign:"Placeholder",client:"To be added",cat:"digital",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-08",title:"Project 08",campaign:"Placeholder",client:"SNG Grant Thornton",cat:"print",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."},
-{slug:"project-09",title:"Project 09",campaign:"Placeholder",client:"To be added",cat:"motion",featured:false,role:"To be supplied.",tools:"To be supplied.",desc:"To be supplied.",challenge:"To be supplied.",solution:"To be supplied.",outcome:"To be supplied."}];
+/* ================= PORTFOLIO PROJECTS — edit the text here =================
+   Each project: slug (web address, keep unchanged), brand (bold), campaign (medium), category (light,
+   e.g. "Social and Print"; words used by the filters: Digital, Motion, Branding, Print, Social),
+   client, agency, role, tools, year, featured (true = shown on the Home page). Separate paragraphs with a blank line.
+   Images, GIFs and videos are added per project with "Manage portfolio" (footer, claude.ai only). */
+const P=[
+{slug:"dis-chem",brand:"Dis-Chem",campaign:"I\u2019m Not A Robot",category:"Digital",client:"Dis-Chem",agency:"M+C Saatchi Abel / Up & Up",role:"To be confirmed",tools:"Photoshop, Illustrator, InDesign, After Effects",year:"2026",featured:true,
+desc:`I'm Not A Robot is a digital campaign for Dis-Chem Better Rewards, Dis-Chem's loyalty programme. It took one of the most familiar moments online, the CAPTCHA check that asks you to prove you're human, and turned it into a reason to celebrate being human.
+
+In a world where robots rule the internet, the campaign reminded people what makes us human and rewarded them for it: real loyalty, real connections, real you.`,
+challenge:`Display advertising has a well-known problem: banner blindness. People have become so good at ignoring ads that Better Rewards needed them to interact with something they had trained themselves not to see.
+
+The insight was that the internet already asks people to prove they're human every day. CAPTCHA tests ask us to spot traffic lights and buses, things that have little to do with being human, and people complete them on instinct. That raised the opportunity at the heart of the brief: what if proving you're human rewarded you for being one?`,
+solution:`The idea became a set of display ads crafted to look and behave exactly like a CAPTCHA, but asking people to recognise relatable human moments instead of objects: a blended foundation, a bad hair day, a little "me time", the betrayal of a paper cut, a new breakout. Get it right, and the same unit that had just verified you regenerated in real time into a personalised, redeemable Dis-Chem voucher, with a reminder that Better Rewards members get an extra 10% off, all without leaving the ad.
+
+Recreating CAPTCHA's visual and interactive language faithfully, from the image grid to answer validation and completion, was essential rather than stylistic. If the ads hadn't behaved like the real thing, people wouldn't have known what to do. The full interaction and live voucher generation had to run inside a rich media display unit built to load instantly on any device, served from a third-party ad server never designed to carry this much interactivity. The craft was not only in how the idea looked, but in how it worked.`,
+outcome:`I'm Not A Robot served more than 2.6 million impressions, with an average engagement time of 20.7 seconds. On peak days, click-through rates reached 0.57%, more than five times the typical display benchmark of 0.1%.
+
+The campaign was entered into the Loeries (Africa and Middle East) across Digital, Digital Crafts and Media Innovation, in categories including web browser-based experiences, games and gamification, user experience design and use of tech.`},
+
+{slug:"standard-bank",brand:"Standard Bank",campaign:"Standard Bank Connect",category:"Digital",client:"Standard Bank",agency:"M+C Saatchi Abel",role:"To be confirmed",tools:"Photoshop, InDesign, After Effects",year:"2026",featured:true,
+desc:`Standard Bank Connect is Standard Bank's mobile network offering, giving customers data and voice plans alongside their banking. Formerly known as Standard Bank Mobile, it was renamed Standard Bank Connect in 2024 as part of the bank's new telecommunications direction and runs on MTN's network.
+
+This project brings together creative for Standard Bank Connect, produced on the Standard Bank account at M+C Saatchi Abel.`,
+challenge:`A bank selling mobile plans has to work hard to be understood. The creative needed to make Standard Bank Connect feel like a natural, valuable choice for staying connected, communicating its plans and offers clearly while remaining unmistakably Standard Bank in every placement.`,
+solution:`The creative brings Standard Bank Connect's plans and offers to life within Standard Bank's visual identity, adapted across formats and placements so the message stays consistent wherever customers come across it.`,
+outcome:`The work gave Standard Bank Connect a consistent, recognisable presence across Standard Bank's digital channels, supporting the communication of its data and voice plans and promotional offers.`},
+
+{slug:"makro",brand:"Makro",campaign:"Festive Catalogue",category:"Print",client:"Makro",agency:"Steelhill",role:"Designer",tools:"Photoshop, InDesign",year:"2023",featured:true,
+desc:`"Someone's In A Festive Gifting Mood" was Makro's 2023 festive campaign, running from 29 October to 24 December 2023. At its heart was a 64-page general merchandise catalogue that celebrated the holiday season and showcased Makro's refreshed corporate identity (CI), with gifting ideas spanning electronics, toys, home goods and seasonal décor.`,
+challenge:`The catalogue had two jobs at once. It needed to inspire customers with a wide range of gifting options and build excitement around holiday shopping, while introducing Makro's refreshed CI during one of the busiest retail periods of the year.
+
+The campaign also had to work beyond the printed page, staying consistent across digital, social media, in-store displays, email and SMS.`,
+solution:`I designed the campaign with fellow designer Pontso Molefe at Steelhill. The refreshed CI gave the festive campaign a modern, vibrant look, with cheerful colours, playful typography and visuals that capture the joy of gifting.
+
+The 64-page catalogue launched in stores and as a digital flipbook on Makro's website. Around it, festive social content featured product highlights, gift guides and DIY holiday inspiration; holiday-themed in-store displays brought the updated CI into an immersive shopping experience; and personalised email and SMS offers encouraged customers to complete their holiday shopping early.`,
+outcome:`The campaign carried Makro's refreshed identity consistently across every touchpoint for the full festive season, from the printed catalogue and online flipbook to social media, in-store displays, email and SMS.`},
+
+{slug:"the-modises",brand:"Standard Bank",campaign:"Be Like the Modises / Meet the Modises",category:"Social and Print",client:"Standard Bank",agency:"M+C Saatchi Abel",role:"Art Director",tools:"Photoshop, InDesign, After Effects",year:"2025",featured:false,
+desc:`Meet the Modises introduced South Africans to a warm, multigenerational family to promote Standard Bank's MyMo account. The campaign's call to action, "Be like the Modises. Open a MyMo account today", showed how the whole family gets more with MyMo, including everyday rewards such as up to R35 off at KFC.`,
+challenge:`Bank accounts are hard to make personal. The campaign needed to make MyMo feel relevant to everyday South African families and turn its benefits into something people could picture in their own lives.
+
+It also had to work across a broad mix of channels, from social media feeds to billboards, building wraps and buses, while staying instantly recognisable as Standard Bank.`,
+solution:`As Art Director at M+C Saatchi Abel, working with a copywriter and an animator, I helped build the campaign around the Modise family. Each family member became a relatable face of MyMo, placed in front of the family home and framed by Standard Bank's shield shape in its signature blue.
+
+Lines such as "The Modises get more with MyMo" and "Lesedi Modise gets more with MyMo" kept the family at the centre, while offers like up to R35 off at KFC gave people a concrete reason to act. The look was rolled out across Facebook social ads, digital out-of-home billboards, large-format building wraps, roadside billboards and bus branding, with video and animated content for digital.`,
+outcome:`The campaign gave MyMo a consistent, recognisable family platform that travelled from social feeds to the streets, with the Modises appearing across digital, out-of-home and transit media under one simple idea: be like the Modises.`},
+
+{slug:"makro-51st-birthday",brand:"Makro",campaign:"51 Year Birthday",category:"Digital and Print",client:"Makro",agency:"Accenture and Steelhill",role:"To be confirmed",tools:"Photoshop, Illustrator, InDesign, After Effects",year:"2022",featured:false,
+desc:`In 2022 Makro celebrated its 51st birthday with "51 Years of Great Savings", a multichannel campaign that thanked customers with celebratory deals and the chance to win, including a share of R3 million in prizes and the Makro Millionaire promotion.`,
+challenge:`A birthday is a moment to celebrate, but for a value retailer it also has to sell. The campaign needed to feel festive and energetic while keeping Makro's savings message front and centre.
+
+It also had to stay consistent across a wide range of formats, from the website and emailers to social media, outdoor billboards and in-store point of sale.`,
+solution:`The creative centred on a bold "51 Years of Great Savings" badge surrounded by confetti, streamers and balloons, paired with playful lifestyle imagery such as a joyride in a shopping trolley.
+
+The look was carried across Makro's website, emailers, social media posts and Facebook cover, animated digital out-of-home billboards, roadside billboards and in-store point of sale such as hanging mobiles. Each execution was adapted to its format while keeping the celebration, and the savings, clear.`,
+outcome:`The birthday campaign gave Makro one celebratory, instantly recognisable look across online, outdoor and in-store channels, linking the anniversary to Makro's promise of great savings.`},
+
+{slug:"business-commercial-hpto",brand:"Standard Bank",campaign:"Business & Commercial Homepage Takeover",category:"Digital",client:"Standard Bank",agency:"M+C Saatchi Abel",role:"Art Director",tools:"Photoshop, InDesign, Banner Now",year:"2024",featured:false,
+desc:`For Standard Bank Business & Commercial, we created a series of Homepage Takeovers (HPTOs): high-impact placements where a brand's wallpaper and banners surround a publisher's homepage. The campaign ran across two prominent publishers, Arena and MyBroadband, with placements on news sites including MyBroadband, BusinessTech and Daily Investor.`,
+challenge:`Standard Bank wanted to maximise its digital presence and use surplus budget effectively through Homepage Takeovers. On a tight deadline, four distinct HPTOs had to be produced to promote its Business Term Loans.
+
+Each takeover had to follow the publishers' specifications and guidelines, sit naturally within busy news homepages and still command attention.`,
+solution:`As one of three art directors on the project at M+C Saatchi Abel, working alongside a copywriter and in close collaboration with the media houses, I helped integrate Standard Bank's messaging seamlessly into the publishers' homepages while ensuring strong visibility and engagement.
+
+Making the most of existing campaign assets, we designed striking wallpapers and banner sets in Standard Bank's deep blues, carrying lines such as "When money talks...", "Do what others say you can't with the bank that believes you can" and "Open a MyMoBiz account for only R7* per month". Each takeover combined side skins, leaderboards and multiple banner sizes, including 160×600, 1000×250 and 300×600, into one cohesive experience.`,
+outcome:`Four distinct homepage takeovers were delivered on a tight deadline, giving Standard Bank Business & Commercial a dominant, cohesive presence on leading business and technology news sites while making efficient use of existing assets and surplus budget.`},
+
+{slug:"makro-toys",brand:"Makro",campaign:"Your Home of Toys",category:"Print and Social",client:"Makro",agency:"Steelhill",role:"Designer",tools:"Photoshop, Illustrator, InDesign, After Effects",year:"2023",featured:false,
+desc:`"Your Home of Toys: Where kids can be kids!" invited families on a magical journey into the world of imagination and play. The campaign positioned Makro as the ultimate destination for all toy shopping needs, capturing the joy, wonder and limitless possibilities that come with toys and games.`,
+challenge:`The campaign needed to speak to parents, caregivers and families with children, both existing Makro customers and potential new ones, while recognising the diversity of interests, ages and preferences among children.
+
+It had to showcase a wide range of toys clearly and make Makro the place families think of first when it's time to play.`,
+solution:`I designed the campaign around a playful Toys & Games identity: a bold, three-dimensional logo set on a jigsaw puzzle and surrounded by building blocks, dice, game pieces and a teddy bear, against a bright sky-blue backdrop scattered with paper planes, clouds and hot-air balloons.
+
+The look ran through the print and online General Merchandise catalogue, social media, Google Display Network and web banners, Makro's website and external websites, emailers, exclusive deals and promotions, Google and in-store displays.`,
+outcome:`The campaign gave Makro's toy range one joyful, recognisable identity across print, digital and in-store, presenting Makro as a place where families can find toys that inspire creativity, foster imagination and create endless moments of joy for children.`},
+
+{slug:"tiger-brands-makro",brand:"Makro",campaign:"Tiger Brands in Partnership with Makro",category:"Print and Social",client:"Makro and Tiger Brands",agency:"Accenture",role:"Designer",tools:"Photoshop, Illustrator, InDesign, After Effects",year:"2023",featured:false,
+desc:`This campaign promoted a partnership between Tiger Brands and Makro's mCard app. Shoppers could save on Tiger Brands pantry essentials and earn cash back in mRewards, up to R735 daily, on selected products from 24 April to 16 July 2023.`,
+challenge:`The brief was to promote the partnership and the opportunity for customers to earn cash back on mRewards when buying Tiger Brands products. The campaign aimed to drive customer engagement, increase app downloads and boost sales, while positioning Tiger Brands as a brand that values its customers' loyalty and offers tangible benefits.
+
+The audience was tech-savvy Makro shoppers: individuals and families comfortable using mobile apps, looking for convenience and savings on the products they buy every day.`,
+solution:`I designed the campaign around a simple, shoppable idea: a well-stocked pantry. Tiger Brands favourites such as Jungle Oats, Black Cat, KOO, Albany and Ace fill wooden shelves, framed by Makro's colour bars and a bright yellow that ties every execution together.
+
+The key message, "Save big on these pantry essentials and earn up to R735 in mRewards daily", was paired with a clear call to download the mCard app and product-level offers such as "Buy 1 and get R5 back in mRewards". The work ran across Instagram sponsored ads and Facebook posts, giant shelf edges, beanies, hanging mobiles, gondola ends, the Makro catalogue and the mCard app, alongside print and online catalogues, digital advertising, email marketing, Google and public relations.`,
+outcome:`Throughout the promotion, the campaign carried a single, consistent pantry look from social feeds to shelf edges and the mCard app, linking every qualifying Tiger Brands purchase to Makro's mRewards programme.`},
+
+{slug:"sng-grant-thornton",brand:"SNG Grant Thornton",campaign:"Brand, Digital & Visual Design",category:"Branding and Print",client:"SNG Grant Thornton",agency:"In-house",role:"Middleweight Designer",tools:"InDesign, Microsoft Word, PowerPoint",year:"2019 \u2013 2020",featured:false,
+desc:`From May 2019 to May 2020 I worked as a Middleweight Designer at SNG Grant Thornton, a South African audit and advisory firm, creating brand, digital and visual design for its internal and client-facing communication.`,
+challenge:`Professional services firms are judged on credibility. The work needed to present the firm's expertise clearly and consistently in everything it produced, from internal documents to client proposals and presentations, across both print and interactive formats.`,
+solution:`I created visual designs for internal documents, proposals and corporate communications, and led layout design for interactive and print platforms. I also developed concepts for client presentations, turning detailed business content into clear, well-structured layouts.`,
+outcome:`The work gave the firm's documents, proposals and presentations a consistent, professional visual standard across print and interactive platforms, and deepened my experience in corporate layout, presentation design and concept development.`}];
+P.forEach(p=>{p.title=p.brand+", "+p.campaign;p.cats=p.category.toLowerCase().split(/\s+and\s+|\s*[&,]\s*/)});
+const hd=p=>`<b>${esc(p.brand)}</b><span class="hc">${esc(p.campaign)}</span><em>${esc(p.category)}</em>`;
 const CL=["Standard Bank","Makro","Massmart","Dis-Chem","SNG Grant Thornton"];
 const ic=['<svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="18" rx="2"/><path d="M11 29h10M16 24v5"/></svg>','<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M13 10l9 6-9 6z"/></svg>','<svg viewBox="0 0 32 32"><path d="M16 3l13 8v10l-13 8L3 21V11z"/><path d="M16 3v26M3 11l26 10"/></svg>'];
 const X=[["Digital Design","Digital campaigns, social media, websites, paid media, email campaigns, digital banking, eCommerce and creative production."],["Motion Graphics","Animation, GIFs, motion design, video editing, digital advertising and engaging social content."],["Branding","Brand identities, visual systems, presentations, print collateral, campaign rollouts and creative direction."]];
@@ -369,19 +486,19 @@ function home(){return`<div class="view"><div class="wrap">
 <p class="lead">Senior Multimedia Designer with 8+ years of experience creating digital campaigns, motion graphics, branding, print and social first content for some of South Africa’s leading brands.</p>
 <div class="cvw"><a class="cv" data-cv href="#home"><span class="ring"></span>Download CV <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 8L9 12.5 13.5 8M3 16h12"/></svg></a></div></div></div></div>
 <section id="expertise"><div class="wrap"><p class="eyebrow">What I do</p><h2 class="rv">Expertise</h2><div class="grid3">${X.map((x,i)=>`<article class="card rv">${ic[i]}<h3>${x[0]}</h3><p>${x[1]}</p></article>`).join("")}</div></div></section>
-<section id="featured"><div class="wrap sh"><div><p class="eyebrow">My Work</p><h2 class="rv">Portfolio</h2></div><p class="si">A selection of digital, motion, branding, print and social work created for some of South Africa\u2019s leading brands.</p></div><div class="projects">${P.filter(p=>p.featured).map(p=>`<a class="proj rv" href="#project-${p.slug}" aria-label="${p.title} project"><div class="thumb blk">${cov(p)}<span class="bt"><b>${p.title}</b><em>${CATN[p.cat]||p.cat}</em></span></div></a>`).join("")}</div>
+<section id="featured"><div class="wrap sh"><div><p class="eyebrow">My Work</p><h2 class="rv">Portfolio</h2></div><p class="si">A selection of digital, motion, branding, print and social work created for some of South Africa\u2019s leading brands.</p></div><div class="projects">${P.filter(p=>p.featured).map(p=>`<a class="proj rv" href="#project-${p.slug}" aria-label="${p.title} project"><div class="thumb blk">${cov(p)}<span class="bt">${hd(p)}</span></div></a>`).join("")}</div>
 <div class="wrap"><div class="center"><a class="btn ghost" href="#all-work">View All Work</a></div></div></section>
 <section class="trust"><div class="wrap"><h2>Trusted By</h2></div><div class="track" aria-label="Clients: ${CL.join(", ")}">${[...CL,...CL,...CL,...CL].map(c=>`<span>${c}</span>`).join("")}</div></section></div>`}
 function gallery(){return`<div class="view page dk"><div class="wrap"><p class="eyebrow">MY WORK</p><div class="gh"><h1 style="font-size:clamp(2.6rem,8vw,6.5rem)">Portfolio</h1><p>A selection of digital, motion, branding, print and social work created for some of South Africa\u2019s leading brands.</p></div>
-<div class="filters" role="group" aria-label="Filter projects">${["all","digital","motion","branding","print","social"].map((f,i)=>`<button class="chip" data-f="${f}" aria-pressed="${i==0}">${f[0].toUpperCase()+f.slice(1)}</button>`).join("")}</div>
+<div class="filters" role="group" aria-label="Filter projects">${["all","digital","motion","branding","print","social"].filter(f=>f=="all"||P.some(p=>p.cats.includes(f))).map((f,i)=>`<button class="chip" data-f="${f}" aria-pressed="${i==0}">${f[0].toUpperCase()+f.slice(1)}</button>`).join("")}</div>
 <div class="masonry" id="mas"></div></div></div>`}
-function fill(f){document.getElementById("mas").innerHTML=P.filter(p=>f=="all"||p.cat==f).map(p=>`<a class="tile rv" href="#project-${p.slug}"><div class="thumb" style="--r:${p.r}" role="img" aria-label="${p.title} thumbnail">${cov(p)}<i><b>${p.title}</b><em>${CATN[p.cat]||p.cat}</em></i></div><figcaption>${p.title}<span>${p.cat}</span></figcaption></a>`).join("");reveal()}
+function fill(f){document.getElementById("mas").innerHTML=P.filter(p=>f=="all"||p.cats.includes(f)).map(p=>`<a class="tile rv" href="#project-${p.slug}"><div class="thumb" style="--r:${p.r}" role="img" aria-label="${p.title} thumbnail">${cov(p)}<i>${hd(p)}</i></div><figcaption>${hd(p)}</figcaption></a>`).join("");reveal()}
 function project(s){const i=P.findIndex(p=>p.slug==s);if(i<0)return home();const p=P[i],a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];
 return`<div class="view page cs"><div class="wrap"><p class="eyebrow">${p.client}</p><h1 style="font-size:clamp(2.4rem,7vw,5.5rem)">${p.campaign}</h1>
-<div class="thumb" style="aspect-ratio:16/8;margin-top:40px" role="img" aria-label="${p.title} hero image">${cov(p)||`<i>${p.title}</i>`}</div>
-<div class="facts"><div><b>Client</b>${p.client}</div><div><b>Role</b>${p.role}</div><div><b>Tools</b>${p.tools}</div><div><b>Year</b>To be supplied</div></div>
+<div class="thumb" style="aspect-ratio:16/8;margin-top:40px" role="img" aria-label="${p.title} hero image">${cov(p)||`<i>${esc(p.brand)} ${esc(p.campaign)}</i>`}</div>
+<div class="facts">${[["Client",p.client],["Agency",p.agency],["Tools",p.tools],["Year",p.year],["Category",p.category]].map(f=>`<div><b>${f[0]}</b>${esc(f[1])}</div>`).join("")}</div>
 ${caseBody(p)}
-<div class="pn"><a href="#project-${a.slug}"><small>← Previous</small>${a.title}</a><a href="#project-${b.slug}" style="text-align:right"><small>Next →</small>${b.title}</a></div></div></div>`}
+<div class="pn"><a href="#project-${a.slug}"><small>← Previous</small><b>${esc(a.brand)}</b> <span style="font-weight:500">${esc(a.campaign)}</span></a><a href="#project-${b.slug}" style="text-align:right"><small>Next →</small><b>${esc(b.brand)}</b> <span style="font-weight:500">${esc(b.campaign)}</span></a></div></div></div>`}
 function about(){const sk=["Adobe Photoshop","Adobe Illustrator","Adobe InDesign","Adobe After Effects","Adobe Premiere Pro","Motion Graphics","Video Editing","Digital Design","Print Design","Social Media Design","DOOH","Campaign Rollout","Brand Guidelines","AI Assisted Design"],bs=["Microsoft Word","Microsoft PowerPoint","Concept Development","Creative Thinking","Results Orientation","Team Collaboration"],pl=a=>`<div class="pills rv">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
 const J=[["M&amp;C Saatchi Abel","Senior Digital Designer","February 2024 to Present",["Design and produce digital campaigns for Standard Bank across websites, social media, YouTube and Google Display.","Develop motion graphics and animations.","Produce layouts, presentations, image retouching and campaign rollouts.","Collaborate with creative teams across multiple disciplines."]],["Massmart","Senior Digital Designer","May 2020 to January 2024",["Created digital campaigns, social media content, emailers, animations, GIFs, digital screens and video content.","Maintained brand identity systems.","Produced creative concepts from marketing briefs."]],["SNG Grant Thornton","Middleweight Designer","May 2019 to May 2020",["Designed proposals, reports and corporate communications.","Produced presentation design and print layouts."]],["Makro Head Office","Junior Graphic Designer","October 2018 to May 2019",["Designed point of sale material including shelf edges, bus stop posters, hanging mobiles and invitations.","Created internal marketing collateral for nationwide campaigns."]]];
 return`<div class="view page"><div class="wrap"><div class="hero" style="padding:0"><div class="ph" role="img" aria-label="Portrait placeholder">Portrait</div><div><p class="eyebrow">About</p><h1>Thato Makhafola</h1><p class="sub">Senior Multimedia Designer</p><p class="lead">A multimedia designer who pairs conceptual thinking with hands on production, building campaigns for South Africa’s leading brands.</p></div></div>
@@ -396,7 +513,7 @@ function cvBytes(){const b=atob(RESUME_B64),u=new Uint8Array(b.length);for(let i
 async function downloadCV(){const t=document.getElementById("toast"),say=m=>{t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)},u=cvBytes();
 try{const d=window.claude&&await window.claude.use("downloads");if(!d)throw{code:"unavailable"};await d.save({filename:"Thato Makhafola Resume.pdf",data:u})}
 catch(e){if(e&&e.code=="declined")return;try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([u],{type:"application/pdf"}));a.download="Thato Makhafola Resume.pdf";document.body.appendChild(a);a.click();a.remove()}catch(_){say("Couldn\u2019t download the CV. Please try again.")}}}
-function about2(){const J=[["M&amp;C Saatchi Abel","Senior Digital Designer","2024 \u2013 Present"],["Massmart","Senior Digital Designer","2020 \u2013 2024"],["SNG Grant Thornton","Middleweight Designer","2019 \u2013 2020"],["Makro Head Office","Junior Graphic Designer","2018 \u2013 2019"]],E=[["Vega School","Advanced Diploma in Brand Innovation","2017 \u2013 2019"],["Rosebank College","Diploma in Computer-Based Graphic Development","2014 \u2013 2016"]],C=[["Red &amp; Yellow School","Short Course in User Experience Design","2021"],["LISOF","Short Course in Makeup","2018"]];
+function about2(){const J=[["M&amp;C Saatchi Abel","Senior Digital Designer","2024 \u2013 Present"],["Massmart","Senior Digital Designer","2020 \u2013 2024"],["SNG Grant Thornton","Middleweight Designer","2019 \u2013 2020"],["Makro Head Office","Junior Graphic Designer","2018 \u2013 2019"]],E=[["Vega School","Advanced Diploma in Brand Innovation","2017 \u2013 2019"],["Rosebank College","Diploma in Computer-Based Graphic Development","2014 \u2013 2016"]],C=[["Red &amp; Yellow School","Short Course in User Experience Design","2021"],["LISOF","Short Course in Makeup","2017"]];
 const row=r=>`<div class="re rv"><div><h4>${r[0]}</h4><div class="rsub">${r[1]}</div></div><time>${r[2]}</time></div>`;
 return`<div class="view page"><div class="wrap"><div class="ab"><div><p class="eyebrow">About Me</p><h1>I Create Digital Experiences.</h1><p>I am a Multimedia Designer with over eight years of experience across the financial services, retail and brand communications industries. My creative journey has allowed me to work on a diverse range of projects, from digital content creation and social media campaigns to motion graphics, video editing, digital advertising and multimedia design.</p><p>I enjoy bringing ideas to life through thoughtful design, creative storytelling and visual communication. I am passionate about creating engaging work that connects people with brands and makes an impact.</p><a class="cv" href="mailto:thatomakhafola@gmail.com"><span class="ring"></span>thatomakhafola@gmail.com</a></div>
 <div class="abimg"><img src="${IMG_ABOUT}" alt="Thato Makhafola seated on a stool, smiling down, in a black suit" width="344" height="774"></div></div>
@@ -412,38 +529,73 @@ const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const PUB=(()=>{const r={};try{const o=JSON.parse(document.getElementById("media-data").textContent||"{}");for(const k in o){const v=o[k];if(Array.isArray(v)){const it=v.filter(m=>m.kind=="image"&&m.url);if(it.length)r[k]={blocks:[{t:"img",layout:"full",items:it}],cover:null,at:0}}else if(v&&v.blocks)r[k]=v}}catch(e){}return r})();
 const clone=o=>JSON.parse(JSON.stringify(o));
 const cov=p=>{const c=(PUB[p.slug]||{}).cover;return c?`<img class="cvi" loading="lazy" decoding="async" src="${esc(c.url)}" alt="">`:""};
+/* ---------- Vimeo (official player embed) ---------- */
+function parseVimeo(u){u=String(u||"").trim();let m;
+if((m=/player\.vimeo\.com\/video\/(\d+)(?:\?[^#]*?\bh=([0-9a-f]+))?/i.exec(u)))return{vid:m[1],hs:m[2]||""};
+if((m=/vimeo\.com\/(?:.*\/)?(\d{6,})(?:\/([0-9a-f]{6,}))?(?:[/?#]|$)/i.exec(u))){const q=/[?&]h=([0-9a-f]+)/i.exec(u);return{vid:m[1],hs:m[2]||(q?q[1]:"")}}return null}
+async function vimeoMeta(u,p){const out={vid:p.vid,hs:p.hs,ar:16/9,thumb:"",vtitle:""};
+try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);const r=await fetch("https://vimeo.com/api/oembed.json?url="+encodeURIComponent("https://vimeo.com/"+p.vid+(p.hs?"/"+p.hs:"")),{signal:c.signal});clearTimeout(tm);
+if(r.ok){const j=await r.json();if(j.width&&j.height)out.ar=j.width/j.height;out.thumb=/^https:\/\//.test(j.thumbnail_url||"")?j.thumbnail_url:"";out.vtitle=j.title||"";const h=/[?&]h=([0-9a-f]+)/i.exec(j.html||"");if(h&&!out.hs)out.hs=h[1]}}catch(e){}return out}
+const vSrc=m=>`https://player.vimeo.com/video/${encodeURIComponent(m.vid)}?${m.hs?"h="+encodeURIComponent(m.hs)+"&":""}dnt=1&title=0&byline=0&portrait=0&badge=0`;
+const vEmbed=(m,cls)=>{const ar=+m.ar>0?+m.ar:16/9;return`<figure class="${cls||"vmi"}${ar<.95?" vpor":""}"><div class="vmo" style="aspect-ratio:${ar.toFixed(4)};--ar:${ar.toFixed(4)}"><iframe src="${esc(vSrc(m))}" title="${esc(m.title||m.vtitle||"Video")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${m.title?`<figcaption>${esc(m.title)}</figcaption>`:""}</figure>`};
 function renderBlocks(bl,anim){const rv=anim?" rv":"";return bl.map(b=>{
 if(b.t=="h")return b.text?`<h3 class="bhd${rv}">${esc(b.text)}</h3>`:"";
 if(b.t=="p")return b.text?`<p class="bp${rv}">${esc(b.text)}</p>`:"";
 if(b.t=="img")return b.items&&b.items.length?`<div class="bi ${esc(b.layout||"full")}${rv}">${b.items.map(m=>`<img loading="lazy" decoding="async" src="${esc(m.url)}"${m.w?` width="${+m.w}" height="${+m.h}"`:""} alt="${esc(m.name||"")}">`).join("")}</div>`:"";
 if(b.t=="vid")return b.srcs&&b.srcs.length?`<div class="bv ${esc(b.layout||"full")}${b.h>b.w*1.05?" por":""}${rv}"><video controls playsinline preload="metadata"${b.poster?` poster="${esc(b.poster.url)}"`:""}${b.w?` width="${+b.w}" height="${+b.h}"`:""}>${b.srcs.map(s=>`<source src="${esc(s.url)}" type="${esc(s.type)}">`).join("")}</video></div>`:"";
+if(b.t=="vimeo")return b.items&&b.items.length?`<div class="vg ${esc(b.layout||"full")}${rv}">${b.items.map(m=>vEmbed(m)).join("")}</div>`:"";
+if(b.t=="mix")return b.items&&b.items.length?`<div class="bmx ${esc(b.layout||"two")}${rv}">${b.items.map(m=>m.k=="vimeo"?vEmbed(m,"mi vmi"):m.k=="vid"?`<figure class="mi mv${m.h>m.w*1.05?" por":""}"><video controls playsinline preload="metadata"${m.poster?` poster="${esc(m.poster.url)}"`:""}${m.w?` width="${+m.w}" height="${+m.h}"`:""}>${(m.srcs||[]).map(s=>`<source src="${esc(s.url)}" type="${esc(s.type)}">`).join("")}</video></figure>`:`<figure class="mi"><img loading="lazy" decoding="async" src="${esc(m.url)}"${m.w?` width="${+m.w}" height="${+m.h}"`:""} alt="${esc(m.name||"")}"></figure>`).join("")}</div>`:"";
 if(b.t=="aud")return b.src?`<div class="ba${rv}">${b.title?`<b>${esc(b.title)}</b>`:""}<audio controls preload="none" src="${esc(b.src.url)}"></audio></div>`:"";return""}).join("")}
-function caseBody(p){const e=PUB[p.slug];if(e&&e.blocks&&renderBlocks(e.blocks).trim())return`<div class="cb">${renderBlocks(e.blocks,true)}</div>`;
-return`<h3>Overview</h3><p>${p.desc}</p><h3>Challenge</h3><p>${p.challenge}</p><h3>Solution</h3><p>${p.solution}</p><h3>Gallery</h3><div class="gal">${[1,2,3].map(n=>`<div class="thumb" role="img" aria-label="${esc(p.title)} gallery placeholder ${n}"><i>Image ${n}</i></div>`).join("")}</div><h3>Results</h3><p>${p.outcome}</p>`}
+const paras=t=>String(t||"").trim().split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x.trim())}</p>`).join("");
+function caseBody(p){const e=PUB[p.slug],media=e&&e.blocks?renderBlocks(e.blocks,true):"";
+return`<h3>Overview</h3>${paras(p.desc)}<h3>Challenge</h3>${paras(p.challenge)}<h3>Solution</h3>${paras(p.solution)}<h3>Results</h3>${paras(p.outcome)}<h3>Gallery</h3>${media.trim()?`<div class="cb">${media}</div>`:`<div class="gal">${[1,2,3].map(n=>`<div class="thumb" role="img" aria-label="${esc(p.title)} gallery placeholder ${n}"><i>Image ${n}</i></div>`).join("")}</div>`}`}
 /* ---------- editor (owner only) ---------- */
 let ADMIN=null,ADMIN_RESOLVED=false,ED=null,SAVEQ=Promise.resolve(),PEND=null;
-const adminReady=(async()=>{try{if(window.claude){const[a,r,d]=await Promise.all([window.claude.use("assets"),window.claude.use("artifact"),window.claude.use("db")]);if(a&&r&&d)ADMIN={a,r,d}}}catch(e){}ADMIN_RESOLVED=true;
+/* The editor saves to the live website's own storage (Vercel Blob) through /api/content and /api/upload.
+   Sign in at https://thato-portfolio-ebon.vercel.app/#admin with the ADMIN_PASSWORD set in Vercel. */
+const LIVE_ADMIN="https://thato-portfolio-ebon.vercel.app/#admin",BACKEND=!IN_PREVIEW&&/^https?:$/.test(location.protocol);
+const PWK="pf-admin";const getPw=()=>{try{return sessionStorage.getItem(PWK)||""}catch(e){return""}},setPw=v=>{try{v?sessionStorage.setItem(PWK,v):sessionStorage.removeItem(PWK)}catch(e){}};
+async function api(body,pw){const r=await fetch("/api/content",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(pw||getPw())},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){const e=new Error(j.error||("Server error ("+r.status+")"));e.status=r.status;throw e}return j}
+let BLOBC=null;const blobClient=()=>BLOBC||(BLOBC=import("https://esm.sh/@vercel/blob@2.9.0/client").catch(()=>import("https://cdn.jsdelivr.net/npm/@vercel/blob@2.9.0/dist/client.js/+esm")).catch(e=>{BLOBC=null;throw new Error("Couldn\u2019t load the uploader. Check your internet connection and try again.")}));
+const extOf=(b,n)=>{const m=/\.([a-z0-9]{2,5})$/i.exec(n||"");if(m)return m[1].toLowerCase();return{"image/webp":"webp","image/jpeg":"jpg","image/png":"png","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"}[b.type]||"bin"};
+function backendAdmin(pw){let drafts=null;const load=async()=>{if(drafts)return drafts;const r=await fetch("/api/content?drafts=1",{headers:{Authorization:"Bearer "+pw},cache:"no-store"});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"Couldn\u2019t load drafts");return drafts=j.projects||{}};
+return{kind:"vercel",
+a:{upload:async(b,name)=>{const{upload}=await blobClient();const base=String(name||"file").replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"file";
+const r=await upload(`media/${ED?ED.slug:"misc"}/${base}.${extOf(b,name)}`,b,{access:"public",handleUploadUrl:"/api/upload",headers:{Authorization:"Bearer "+pw},contentType:b.type||undefined,multipart:b.size>40*MB,onUploadProgress:e=>{if(b.size>2*MB)say(`Uploading ${name||"file"}\u2026 ${Math.round(e.percentage||0)}%`)}});return{id:r.url,url:r.url}},
+delete:async id=>api({action:"delete-media",urls:[id]},pw)},
+d:{collection:()=>({get:async()=>({docs:Object.entries(await load()).map(([id,v])=>({id,data:()=>v}))})}),
+doc:path=>{const slug=path.split("/")[1];return{get:async()=>{const v=(await load())[slug];return{exists:!!v,data:()=>v}},set:async v=>{await api({action:"save",slug,doc:v},pw);(await load())[slug]=clone(v)}}}},
+r:null}}
+const adminReady=(async()=>{try{if(BACKEND){const pw=getPw();if(pw){try{await api({action:"login"},pw);ADMIN=backendAdmin(pw)}catch(e){if(e.status==401)setPw("")}}}
+else if(window.claude){const a=await window.claude.use("assets");if(a){const c=document.querySelector(".copy");if(c)c.insertAdjacentHTML("beforeend",` \u00b7 <a href="${LIVE_ADMIN}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Manage portfolio (live site)</a>`)}}}catch(e){}ADMIN_RESOLVED=true;
 if(ADMIN){const c=document.querySelector(".copy");if(c)c.insertAdjacentHTML("beforeend",' \u00b7 <a href="#editor" style="border-bottom:1px solid var(--line)">Manage portfolio</a>')}})();
-const BT={h:"Heading",p:"Text",img:"Images",vid:"Video",aud:"Audio"},MB=1048576,RE_MD=/<script type="application\/json" id="media-data">[\s\S]*?<\/script>/;
+/* live site: load published images and videos for every project */
+if(BACKEND)fetch("/api/content",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.projects)return;for(const k in j.projects)PUB[k]=j.projects[k];const h=location.hash.slice(1)||"home";if(!/^(edit|editor|admin)/.test(h))route()}).catch(()=>{});
+const BT={h:"Heading",p:"Text",mix:"Gallery (images & Vimeo videos)",img:"Images",vimeo:"Video Gallery (Vimeo)",vid:"Uploaded video",aud:"Audio"},MB=1048576,RE_MD=/<script type="application\/json" id="media-data">[\s\S]*?<\/script>/;
 const stamp=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const setSt=(t,c)=>{const e=document.getElementById("est");if(e){e.textContent=t;e.className="est "+(c||"")}};
 const say=m=>{const e=document.getElementById("emsg");if(e)e.textContent=m||""};
 function editorRoute(h){if(!ADMIN_RESOLVED){app.innerHTML='<div class="view page"><div class="wrap"><p class="eyebrow">Editor</p><p>Checking access\u2026</p></div></div>';adminReady.then(route);return}
-if(!ADMIN){app.innerHTML='<div class="view page"><div class="wrap"><p class="eyebrow">Editor</p><h1 style="font-size:clamp(2rem,5vw,3.5rem)">Owner access only</h1><p style="color:var(--mut);max-width:560px">The portfolio editor is only available when you are signed in to claude.ai as the owner of this page.</p><p><a class="more" href="#home">Back to the website</a></p></div></div>';return}
-h=="editor"?editorHome():openEditor(h.slice(5))}
-async function editorHome(){app.innerHTML='<div class="view page"><div class="wrap"><p class="eyebrow">Portfolio editor</p><h1 style="font-size:clamp(2.2rem,6vw,4.5rem)">Projects</h1><p class="si" style="margin-top:16px">Each project has its own content and media. Drafts save automatically; nothing goes live until you publish.</p><div id="pl" class="pl"><p class="mq">Loading\u2026</p></div></div></div>';
+if(!ADMIN){if(!BACKEND){app.innerHTML=`<div class="view page"><div class="wrap"><p class="eyebrow">Portfolio admin</p><h1 style="font-size:clamp(2rem,5vw,3.5rem)">Manage your portfolio on the live site</h1><p style="color:var(--mut);max-width:600px">Images and videos are stored with your live website, so the editor runs there. Open it, sign in with your admin password, and your changes go live when you publish.</p><p><a class="btn" href="${LIVE_ADMIN}" target="_blank" rel="noopener">Open the admin</a></p><p style="color:var(--mut)">${LIVE_ADMIN}</p></div></div>`;return}
+app.innerHTML=`<div class="view page"><div class="wrap" style="max-width:520px"><p class="eyebrow">Portfolio admin</p><h1 style="font-size:clamp(2rem,5vw,3.2rem)">Sign in</h1><form id="alog" novalidate><div class="f"><label for="apw">Admin password</label><input id="apw" type="password" autocomplete="current-password" required></div><button class="btn" type="submit" style="width:100%;justify-content:center;padding:18px">Sign in</button><p class="emsg" id="alm" role="status"></p></form></div></div>`;
+const fm=document.getElementById("alog"),pi=document.getElementById("apw"),msg=document.getElementById("alm");pi.focus();
+fm.onsubmit=async ev=>{ev.preventDefault();const pw=pi.value;if(!pw){msg.textContent="Enter your password.";return}msg.textContent="Signing in\u2026";
+try{const j=await api({action:"login"},pw);setPw(pw);ADMIN=backendAdmin(pw);if(!j.storage)alert("Signed in, but Vercel Blob storage isn\u2019t connected to this project yet, so uploads won\u2019t work until it is.");const c=document.querySelector(".copy");if(c&&!c.querySelector('a[href="#editor"]'))c.insertAdjacentHTML("beforeend",' \u00b7 <a href="#editor" style="border-bottom:1px solid var(--line)">Manage portfolio</a>');location.hash=h.startsWith("edit-")?"#"+h:"#editor";if(location.hash==="#"+h)route()}
+catch(e){msg.textContent=e.status==401?"That password isn\u2019t right.":e.message}};return}
+(h=="editor"||h=="admin")?editorHome():openEditor(h.slice(5))}
+async function editorHome(){app.innerHTML='<div class="view page"><div class="wrap"><p class="eyebrow">Portfolio editor</p><h1 style="font-size:clamp(2.2rem,6vw,4.5rem)">Projects</h1><p class="si" style="margin-top:16px">Each project has its own content and media. Drafts save automatically; nothing goes live until you publish.</p><p><button data-a="logout" class="more" style="background:none;border:0;padding:0;cursor:pointer;font:inherit">Sign out</button></p><div id="pl" class="pl"><p class="mq">Loading\u2026</p></div></div></div>';
 const ds={};try{(await ADMIN.d.collection("drafts").get()).docs.forEach(d=>ds[d.id]=d.data())}catch(e){}
 document.getElementById("pl").innerHTML=P.map(p=>{const pub=PUB[p.slug],d=ds[p.slug];const st=pub?(d&&JSON.stringify(d.blocks)!=JSON.stringify(pub.blocks)?"Published \u00b7 unpublished changes":"Published"):d&&d.blocks&&d.blocks.length?"Draft":"Not started";
-return`<a class="pr" href="#edit-${p.slug}"><span><b>${esc(p.title)}</b><small>${esc(p.campaign)}</small></span><span class="chipst ${pub?"pb":""}">${st}</span><span class="more">Edit</span></a>`}).join("")}
+return`<a class="pr" href="#edit-${p.slug}"><span><b>${esc(p.title)}</b><small>${esc(p.client)}</small></span><span class="chipst ${pub?"pb":""}">${st}</span><span class="more">Edit</span></a>`}).join("")}
 async function openEditor(slug){const p=P.find(x=>x.slug==slug);if(!p){location.hash="#editor";return}
 app.innerHTML='<div class="view page"><div class="wrap"><p class="mq">Loading project\u2026</p></div></div>';
 let doc=null;try{const s=await ADMIN.d.doc("drafts/"+slug).get();if(s.exists)doc=clone(s.data())}catch(e){}
 if(!doc)doc=PUB[slug]?{blocks:clone(PUB[slug].blocks),cover:PUB[slug].cover||null}:{blocks:[],cover:null};
 doc.blocks=doc.blocks||[];doc.trash=doc.trash||[];doc.opts=doc.opts||{webm:false};
 ED={slug,p,doc,dirty:false,v:0,timer:0,prev:false};
-app.innerHTML=`<div class="view page"><div class="wrap ed" id="ed"><div class="etop"><div><a class="more" href="#editor">\u2190 All projects</a><h1 style="font-size:clamp(1.8rem,4vw,3rem);margin-top:12px">${esc(p.title)}<small> \u2014 ${esc(p.campaign)}</small></h1></div><div class="ea"><span class="est" id="est">Draft ready</span><button data-e="prev">Preview</button><button data-e="save">Save draft</button><button data-e="pub" class="pbtn">Publish</button><button data-e="unpub" id="eun">Unpublish</button></div></div>
+app.innerHTML=`<div class="view page"><div class="wrap ed" id="ed"><div class="etop"><div><a class="more" href="#editor">\u2190 All projects</a><h1 style="font-size:clamp(1.8rem,4vw,3rem);margin-top:12px">${esc(p.title)}</h1></div><div class="ea"><span class="est" id="est">Draft ready</span><button data-e="prev">Preview</button><button data-e="save">Save draft</button><button data-e="pub" class="pbtn">Publish</button><button data-e="unpub" id="eun">Unpublish</button></div></div>
 <p class="emsg" id="emsg" role="status"></p><div id="edm"></div>
-<div class="eadd" id="eadd"><b>Add block</b>${["h","p","img","vid","aud"].map(t=>`<button data-e="add" data-t="${t}">+ ${BT[t]}</button>`).join("")}<label class="opt"><input type="checkbox" id="optw" ${doc.opts.webm?"checked":""}> Also create WebM when converting video (slower)</label></div>
+<div class="eadd" id="eadd"><b>Add block</b>${["h","p","img","vimeo","mix","aud"].map(t=>`<button data-e="add" data-t="${t}">+ ${BT[t]}</button>`).join("")}</div>
 <input type="file" id="fi" hidden></div></div>`;drawEd();pubState()}
 function pubState(){const e=document.getElementById("eun");if(e)e.hidden=!PUB[ED.slug];const b=document.querySelector(".pbtn");if(b)b.textContent=PUB[ED.slug]?"Publish changes":"Publish"}
 function touch(){if(!ED)return;ED.dirty=true;ED.v++;setSt("Unsaved changes","warn");clearTimeout(ED.timer);ED.timer=setTimeout(saveDraft,1500)}
@@ -455,23 +607,44 @@ function blockCard(b,i,a){const n=a.length,sel=(f,o,v)=>`<label>${f}<select data
 if(b.t=="h")body=`<input class="fi" data-f="text" value="${esc(b.text)}" placeholder="Heading">`;
 if(b.t=="p")body=`<textarea class="fi" data-f="text" rows="4" placeholder="Write your text\u2026">${esc(b.text)}</textarea>`;
 if(b.t=="img")body=`<div class="bo">${sel("Layout",[["full","Full width"],["narrow","Narrow"],["two","Two across"],["three","Three across"]],b.layout)}<button data-e="addimg">+ Add images</button></div><div class="ig">${b.items.map((m,j)=>`<div class="it" data-j="${j}"><img src="${esc(m.url)}" alt=""><div class="ia"><button data-e="imgl" ${j?"":"disabled"} aria-label="Move left">\u2190</button><button data-e="imgr" ${j<b.items.length-1?"":"disabled"} aria-label="Move right">\u2192</button><button data-e="crop">Crop</button><button data-e="imgrp">Replace</button><button data-e="imgcov" class="${ED.doc.cover&&ED.doc.cover.id==m.id?"on":""}">Cover</button><button data-e="imgrm">Remove</button></div></div>`).join("")}</div>`;
+if(b.t=="vimeo")body=`<div class="bo">${sel("Layout",[["full","One per row"],["two","Two across"]],b.layout)}</div><div class="vadd"><input class="fi vurl" type="url" inputmode="url" placeholder="Paste a Vimeo link, e.g. https://vimeo.com/123456789"><input class="fi vtitle" placeholder="Video title (optional)"><button data-e="vadd" class="pbtn">Add video</button></div>${b.items.length?"":`<p class="bm0">Add as many Vimeo videos as you like. Use the arrows to set their order.</p>`}<div class="vig">${b.items.map((m,j)=>`<div class="it vit" data-j="${j}">${vEmbed(m,"vmi vme")}<div class="vf"><input class="fi" data-vf="title" value="${esc(m.title||"")}" placeholder="Title (optional)"><div class="vl"><input class="fi vlink" type="url" value="${esc("https://vimeo.com/"+m.vid+(m.hs?"/"+m.hs:""))}" aria-label="Vimeo link"><button data-e="vupd">Update link</button></div></div><div class="ia"><button data-e="imgl" ${j?"":"disabled"} aria-label="Move left">\u2190</button><button data-e="imgr" ${j<b.items.length-1?"":"disabled"} aria-label="Move right">\u2192</button><button data-e="imgrm">Remove</button></div></div>`).join("")}</div>`;
+if(b.t=="mix")body=`<div class="bo">${sel("Layout",[["full","Full width"],["narrow","Narrow"],["two","Two across"],["three","Three across"]],b.layout)}<button data-e="addmix">+ Add images</button></div><div class="vadd"><input class="fi vurl" type="url" inputmode="url" placeholder="Paste a Vimeo link, e.g. https://vimeo.com/123456789"><input class="fi vtitle" placeholder="Video title (optional)"><button data-e="vadd" class="pbtn">Add video</button></div>${b.items.length?"":`<p class="bm0">Add images (JPG, PNG, WebP, GIF) and Vimeo videos here; they appear together in one grid. Use the arrows to set the order.</p>`}<div class="ig">${b.items.map((m,j)=>m.k=="vimeo"?`<div class="it vit" data-j="${j}">${vEmbed(m,"vmi vme")}<div class="vf"><input class="fi" data-vf="title" value="${esc(m.title||"")}" placeholder="Title (optional)"><div class="vl"><input class="fi vlink" type="url" value="${esc("https://vimeo.com/"+m.vid+(m.hs?"/"+m.hs:""))}" aria-label="Vimeo link"><button data-e="vupd">Update link</button></div></div><div class="ia"><button data-e="imgl" ${j?"":"disabled"} aria-label="Move left">\u2190</button><button data-e="imgr" ${j<b.items.length-1?"":"disabled"} aria-label="Move right">\u2192</button><button data-e="imgrm">Remove</button></div></div>`:`<div class="it" data-j="${j}">${m.k=="vid"?`<video src="${esc(m.srcs[0].url)}"${m.poster?` poster="${esc(m.poster.url)}"`:""} controls playsinline muted preload="metadata"></video><span class="vb">Video \u00b7 ${Math.round(m.dur||0)}s \u00b7 ${m.w}\u00d7${m.h}</span>`:`<img src="${esc(m.url)}" alt="">`}<div class="ia"><button data-e="imgl" ${j?"":"disabled"} aria-label="Move left">\u2190</button><button data-e="imgr" ${j<b.items.length-1?"":"disabled"} aria-label="Move right">\u2192</button>${m.k=="vid"?`<button data-e="mixthumb" title="Pause the video on the frame you want, then click">Use frame as thumbnail</button>`:`<button data-e="crop">Crop</button><button data-e="imgcov" class="${ED.doc.cover&&ED.doc.cover.id==m.id?"on":""}">Cover</button>`}<button data-e="mixrp">Replace</button><button data-e="imgrm">Remove</button></div></div>`).join("")}</div>`;
 if(b.t=="vid")body=`<div class="bo">${sel("Layout",[["full","Full width"],["narrow","Narrow"]],b.layout)}<button data-e="vidup">${b.srcs.length?"Replace video":"Upload video"}</button></div>${b.srcs.length?`<video class="ev" controls playsinline preload="metadata" src="${esc(b.srcs[0].url)}"${b.poster?` poster="${esc(b.poster.url)}"`:""}></video><p class="bm">${b.srcs.map(s=>s.type.split("/")[1].toUpperCase()+" \u00b7 "+(s.size/MB).toFixed(1)+" MB").join(" \u00b7 ")} \u00b7 ${b.w}\u00d7${b.h}</p><div class="bo"><label>Thumbnail frame <input type="range" data-e="seek" min="0" max="${b.dur||1}" step="0.1" value="0"></label><button data-e="usethumb">Use this frame</button></div>`:""}`;
 if(b.t=="aud")body=`<input class="fi" data-f="title" value="${esc(b.title)}" placeholder="Audio title (optional)"><div class="bo"><button data-e="audup">${b.src?"Replace audio":"Upload audio"}</button></div>${b.src?`<audio controls preload="metadata" src="${esc(b.src.url)}"></audio>`:""}`;
 return`<div class="bk" data-i="${i}"><div class="bh2" draggable="true"><span class="grip" aria-hidden="true">\u22ee\u22ee</span><b>${BT[b.t]}</b><span class="bc"><button data-e="up" ${i?"":"disabled"} aria-label="Move up">\u2191</button><button data-e="dn" ${i<n-1?"":"disabled"} aria-label="Move down">\u2193</button><button data-e="del">Delete</button></span></div><div class="bb">${body}</div></div>`}
-function pick(kind,bi,j){PEND={kind,bi,j};const f=document.getElementById("fi");f.value="";f.multiple=kind=="img";f.accept={img:".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif",imgrp:".jpg,.jpeg,.png,.webp,.gif,image/*",vid:".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm",aud:".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"}[kind];f.click()}
-async function upBlob(b,name){if(b.size>20*MB)throw new Error(name+" is "+(b.size/MB).toFixed(1)+" MB, over the 20 MB upload limit. Use a shorter or smaller file.");const r=await ADMIN.a.upload(b);return{id:r.id,url:r.url,size:b.size}}
+function pick(kind,bi,j){PEND={kind,bi,j};const f=document.getElementById("fi");f.value="";f.multiple=kind=="img"||kind=="mix";f.accept={img:".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif",imgrp:".jpg,.jpeg,.png,.webp,.gif,image/*",vid:".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm",aud:".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav",mix:".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif",mixrp:".jpg,.jpeg,.png,.webp,.gif,image/*"}[kind];f.click()}
+const LIM=()=>ADMIN&&ADMIN.kind=="vercel"?500*MB:20*MB;
+async function upBlob(b,name){const L=LIM();if(b.size>L)throw new Error(name+" is "+(b.size/MB).toFixed(1)+" MB, over the "+L/MB+" MB upload limit. Use a shorter or smaller file.");const r=await ADMIN.a.upload(b,name);return{id:r.id,url:r.url,size:b.size}}
 async function prepImage(f){if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)&&!/\.(jpe?g|png|webp|gif)$/i.test(f.name))throw new Error(f.name+": please use JPG, PNG, WebP or GIF");
 const bmp=await createImageBitmap(f).catch(()=>{throw new Error(f.name+" couldn\u2019t be read as an image")});let w=bmp.width,h=bmp.height;if(f.type=="image/gif"||/\.gif$/i.test(f.name))return{blob:f,w,h};
 const k=Math.min(1,2400/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(bmp,0,0,W,H);
 const o=await new Promise(r=>c.toBlob(r,"image/webp",.88));return o&&(o.size<f.size||k<1)?{blob:o,w:W,h:H}:{blob:f,w,h}}
 const trash=ids=>{ids.filter(Boolean).forEach(i=>ED.doc.trash.push(i))};
 async function onFiles(files){const E=ED,{kind,bi,j}=PEND||{};const b=E.doc.blocks[bi];if(!b||!files.length)return;
-try{if(kind=="img"||kind=="imgrp"){for(const f of(kind=="img"?[...files]:[files[0]])){say("Optimising "+f.name+"\u2026");const r=await prepImage(f),u=await upBlob(r.blob,f.name),it={id:u.id,url:u.url,w:r.w,h:r.h,name:f.name};if(kind=="img")b.items.push(it);else{trash([b.items[j].id]);if(E.doc.cover&&E.doc.cover.id==b.items[j].id)E.doc.cover=null;b.items[j]=it}drawEd();touch()}say("")}
+const isVid=f=>/^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name);
+const itemTrash=m=>{if(!m)return;trash([m.id]);(m.srcs||[]).forEach(x=>trash([x.id]));if(m.poster)trash([m.poster.id]);if(E.doc.cover&&E.doc.cover.id==m.id)E.doc.cover=null};
+try{if(kind=="mix"||kind=="mixrp"){const list=kind=="mix"?[...files]:[files[0]],n=list.length;let done=0,notes=[];
+for(const [x,f] of list.entries()){const tag=n>1?`File ${x+1} of ${n} (${f.name}): `:`${f.name}: `;let it;
+try{if(isVid(f)){const r=await prepVideo(f,E.doc.opts.webm,m=>say(tag+m));const srcs=[];for(const o of r.outs){say(tag+"uploading "+o.type.split("/")[1].toUpperCase()+"\u2026");const u=await upBlob(o.blob,f.name);srcs.push({id:u.id,url:u.url,type:o.type,size:u.size})}
+const pu=await upBlob(r.poster,"thumbnail");it={k:"vid",id:srcs[0].id,srcs,poster:{id:pu.id,url:pu.url},w:r.w,h:r.h,dur:r.dur,name:f.name};if(r.note)notes.push(f.name+": "+r.note)}
+else{say(tag+"optimising\u2026");const r=await prepImage(f),u=await upBlob(r.blob,f.name);it={k:"img",id:u.id,url:u.url,w:r.w,h:r.h,name:f.name}}}
+catch(er){notes.push(er.message||(f.name+" failed"));continue}
+if(kind=="mix")b.items.push(it);else{itemTrash(b.items[j]);b.items[j]=it}done++;drawEd();touch()}
+say(notes.length?`${done} of ${n} added. `+notes.join(" "):(n>1?`All ${n} files added.`:"Added."))}
+else if(kind=="img"||kind=="imgrp"){for(const f of(kind=="img"?[...files]:[files[0]])){say("Optimising "+f.name+"\u2026");const r=await prepImage(f),u=await upBlob(r.blob,f.name),it={id:u.id,url:u.url,w:r.w,h:r.h,name:f.name};if(kind=="img")b.items.push(it);else{trash([b.items[j].id]);if(E.doc.cover&&E.doc.cover.id==b.items[j].id)E.doc.cover=null;b.items[j]=it}drawEd();touch()}say("")}
 else if(kind=="aud"){const f=files[0];if(!/\.(mp3|wav)$/i.test(f.name)&&!/^audio\/(mpeg|wav|x-wav)$/.test(f.type))throw new Error("Please use an MP3 or WAV file");say("Uploading audio\u2026");const u=await upBlob(f,f.name);if(b.src)trash([b.src.id]);b.src={id:u.id,url:u.url,name:f.name,type:f.type};if(!b.title)b.title=f.name.replace(/\.[^.]+$/,"");drawEd();touch();say("")}
 else if(kind=="vid"){const f=files[0];if(!/\.(mp4|mov|webm)$/i.test(f.name)&&!/^video\//.test(f.type))throw new Error("Please use an MP4, MOV or WebM video");
-const r=await convertVideo(f,E.doc.opts.webm,m=>say(m));const srcs=[];for(const o of r.outs){say("Uploading "+o.type.split("/")[1].toUpperCase()+"\u2026");const u=await upBlob(o.blob,f.name);srcs.push({id:u.id,url:u.url,type:o.type,size:u.size})}
-const pu=await upBlob(r.poster,"thumbnail");(b.srcs||[]).forEach(s=>trash([s.id]));if(b.poster)trash([b.poster.id]);Object.assign(b,{srcs,poster:{id:pu.id,url:pu.url},w:r.w,h:r.h,dur:r.dur,name:f.name,note:r.note});drawEd();touch();say(r.note||"Video converted and uploaded.")}}
+const r=await prepVideo(f,E.doc.opts.webm,m=>say(m));const srcs=[];for(const o of r.outs){say("Uploading "+o.type.split("/")[1].toUpperCase()+"\u2026");const u=await upBlob(o.blob,f.name);srcs.push({id:u.id,url:u.url,type:o.type,size:u.size})}
+const pu=await upBlob(r.poster,"thumbnail");(b.srcs||[]).forEach(s=>trash([s.id]));if(b.poster)trash([b.poster.id]);Object.assign(b,{srcs,poster:{id:pu.id,url:pu.url},w:r.w,h:r.h,dur:r.dur,name:f.name,note:r.note});drawEd();touch();say(r.note||"Video uploaded.")}}
 catch(err){say(err.message||"Upload failed")}}
+/* --- video: keep web-ready MP4/WebM as they are; convert MOV and anything too big or unplayable --- */
+async function probeVid(f){const url=URL.createObjectURL(f),v=document.createElement("video");v.preload="auto";v.muted=true;v.playsInline=true;v.src=url;
+try{await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(rej,15000)});const w=v.videoWidth,h=v.videoHeight,dur=v.duration;v.currentTime=Math.min(1,dur*.1);await new Promise(r=>{v.onseeked=r;setTimeout(r,4000)});
+const s=Math.min(1,1280/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);const poster=await new Promise(r=>c.toBlob(r,"image/webp",.85));return{w,h,dur,poster}}
+catch(e){return null}finally{URL.revokeObjectURL(url)}}
+async function prepVideo(f,wantWebm,prog){const isMp4=/^video\/mp4$/.test(f.type)||/\.(mp4|m4v)$/i.test(f.name),isWebm=/^video\/webm$/.test(f.type)||/\.webm$/i.test(f.name);
+if((isMp4||isWebm)&&f.size<=LIM()&&!wantWebm){prog("checking video\u2026");const pr=await probeVid(f);if(pr&&pr.w&&Math.max(pr.w,pr.h)<=1920)return{outs:[{blob:f,type:isMp4?"video/mp4":"video/webm"}],poster:pr.poster,w:pr.w,h:pr.h,dur:pr.dur,note:""}}
+prog("converting for smooth web playback (this takes about as long as the video)\u2026");return convertVideo(f,wantWebm,prog)}
 /* --- video conversion: decode + re-encode in the browser (no server available) --- */
 const MP4T=["video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4"],WEBMT=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
 const sup=l=>window.MediaRecorder?l.find(t=>MediaRecorder.isTypeSupported(t)):null;
@@ -480,9 +653,9 @@ async function openVid(url,audio){const v=document.createElement("video");v.prel
 await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error("This browser can\u2019t read that video format. Export it as MP4 (H.264) or WebM and try again."))});
 let tr=[],ac=null;if(audio){try{ac=new AudioContext();const s=ac.createMediaElementSource(v),d=ac.createMediaStreamDestination();s.connect(d);await ac.resume();if(ac.state!="running")throw 0;tr=d.stream.getAudioTracks()}catch(e){return null}}else v.muted=true;return{v,tr,ac}}
 async function convertVideo(file,wantWebm,prog){const url=URL.createObjectURL(file);let h=await openVid(url,true),note="";if(!h){h=await openVid(url,false);note="Converted without audio (the browser blocked audio capture)."}
-let v=h.v;const vw=v.videoWidth,vh=v.videoHeight,dur=v.duration,s=Math.min(1,1920/Math.max(vw,vh)),W=Math.round(vw*s/2)*2,H=Math.round(vh*s/2)*2;
+let v=h.v;const vw=v.videoWidth,vh=v.videoHeight,dur=v.duration,L=LIM()*.95,fit=L*8/Math.max(1,dur)*.9-16e4;if(fit<45e4)throw new Error("This video is too long to fit the "+LIM()/MB+" MB upload limit (about "+Math.floor(L*8*.9/61e4/60*10)/10+" minutes at most). Trim it or split it into shorter clips.");const cap=fit<12e5?1280:1920,s=Math.min(1,cap/Math.max(vw,vh)),W=Math.round(vw*s/2)*2,H=Math.round(vh*s/2)*2;
 const fmts=[];const m4=sup(MP4T),wb=sup(WEBMT);if(m4)fmts.push(m4);if(wb&&(wantWebm||!m4))fmts.push(wb);if(!fmts.length)throw new Error("This browser can\u2019t encode video. Try Chrome, Edge or Safari.");
-const bps=Math.max(1e6,Math.min(8e6,Math.round(W*H*30*.07)));const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),outs=[];let poster=null;
+const bps=Math.round(Math.max(4e5,Math.min(8e6,W*H*30*.07,fit)));const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),outs=[];let poster=null;
 for(let k=0;k<fmts.length;k++){if(k){h=await openVid(url,!note)||await openVid(url,false);v=h.v}
 const mime=fmts[k],label=mime.startsWith("video/mp4")?"MP4":"WebM";const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...h.tr]);const rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:bps}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
 const done=new Promise(r=>rec.onstop=r);g.drawImage(v,0,0,W,H);rec.start(500);await v.play();let run=true,lt=-1,lc=Date.now();v.onended=()=>run=false;
@@ -504,32 +677,42 @@ wrap.querySelector("#cas").onchange=lay;wrap.querySelector("#czm").oninput=e=>{z
 const close=v=>{wrap.remove();res(v)};wrap.querySelector("#ccn").onclick=()=>close(null);
 wrap.querySelector("#cok").onclick=async()=>{const ow=+wrap.querySelector("#cwd").value,k=ow/SW,oh=Math.round(SH*k),c=document.createElement("canvas");c.width=ow;c.height=oh;paint(c.getContext("2d"),ow,oh,k);const b=await new Promise(r=>c.toBlob(r,"image/webp",.9));close({blob:b,w:ow,h:oh})};lay()})}
 async function doCrop(bi,j){const b=ED.doc.blocks[bi],it=b.items[j];if(/\.gif$/i.test(it.name||"")){say("GIF animations can\u2019t be cropped without losing the animation. Replace it with a new file instead.");return}
-const r=await cropDialog(it);if(!r)return;try{say("Saving cropped image\u2026");const u=await upBlob(r.blob,it.name||"image");trash([it.id]);const n={id:u.id,url:u.url,w:r.w,h:r.h,name:(it.name||"image").replace(/\.[^.]+$/,"")+".webp"};if(ED.doc.cover&&ED.doc.cover.id==it.id)ED.doc.cover={id:n.id,url:n.url,w:n.w,h:n.h};b.items[j]=n;drawEd();touch();say("")}catch(e){say(e.message)}}
+const r=await cropDialog(it);if(!r)return;try{say("Saving cropped image\u2026");const u=await upBlob(r.blob,it.name||"image");trash([it.id]);const n={...(it.k?{k:it.k}:{}),id:u.id,url:u.url,w:r.w,h:r.h,name:(it.name||"image").replace(/\.[^.]+$/,"")+".webp"};if(ED.doc.cover&&ED.doc.cover.id==it.id)ED.doc.cover={id:n.id,url:n.url,w:n.w,h:n.h};b.items[j]=n;drawEd();touch();say("")}catch(e){say(e.message)}}
 /* --- editor events --- */
 function edInit(){const root=document.getElementById("ed");if(!root)return}
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("#ed [data-e]");if(!t||!ED||t.disabled)return;const E=ED,a=t.dataset.e,bi=+((t.closest(".bk")||{dataset:{i:-1}}).dataset.i),j=+((t.closest(".it")||{dataset:{j:-1}}).dataset.j),bl=E.doc.blocks;
 if(a=="prev"){E.prev=!E.prev;drawEd()}
 else if(a=="save"){await saveDraft()}
 else if(a=="pub")publish(false);else if(a=="unpub")publish(true);
-else if(a=="add"){const k=t.dataset.t;bl.push({h:{t:"h",text:""},p:{t:"p",text:""},img:{t:"img",layout:"full",items:[]},vid:{t:"vid",layout:"full",srcs:[]},aud:{t:"aud",title:"",src:null}}[k]);drawEd();touch();if(k=="img"||k=="vid"||k=="aud")pick(k,bl.length-1)}
+else if(a=="add"){const k=t.dataset.t;bl.push({h:{t:"h",text:""},p:{t:"p",text:""},img:{t:"img",layout:"full",items:[]},vid:{t:"vid",layout:"full",srcs:[]},aud:{t:"aud",title:"",src:null},mix:{t:"mix",layout:"two",items:[]},vimeo:{t:"vimeo",layout:"full",items:[]}}[k]);drawEd();touch();if(k=="img"||k=="vid"||k=="aud")pick(k,bl.length-1);else if(k=="vimeo"||k=="mix"){const c=document.querySelectorAll("#edm .bk");const i=c[c.length-1]&&c[c.length-1].querySelector(k=="mix"?"[data-e=addmix]":".vurl");if(i){i.scrollIntoView({block:"center"});if(k=="vimeo")i.focus()}}}
 else if(a=="up"||a=="dn"){const k=a=="up"?bi-1:bi+1;[bl[bi],bl[k]]=[bl[k],bl[bi]];drawEd();touch()}
-else if(a=="del"){if(confirm("Delete this block?")){const b=bl[bi];(b.items||[]).forEach(m=>trash([m.id]));(b.srcs||[]).forEach(s=>trash([s.id]));if(b.poster)trash([b.poster.id]);if(b.src)trash([b.src.id]);bl.splice(bi,1);drawEd();touch()}}
-else if(a=="addimg")pick("img",bi);else if(a=="imgrp")pick("imgrp",bi,j);else if(a=="vidup")pick("vid",bi);else if(a=="audup")pick("aud",bi);
+else if(a=="del"){if(confirm("Delete this block?")){const b=bl[bi];(b.items||[]).forEach(m=>{trash([m.id]);(m.srcs||[]).forEach(x=>trash([x.id]));if(m.poster)trash([m.poster.id]);if(E.doc.cover&&E.doc.cover.id==m.id)E.doc.cover=null});(b.srcs||[]).forEach(s=>trash([s.id]));if(b.poster)trash([b.poster.id]);if(b.src)trash([b.src.id]);bl.splice(bi,1);drawEd();touch()}}
+else if(a=="addimg")pick("img",bi);else if(a=="vadd"||a=="vupd"){const card=t.closest(a=="vadd"?".bk":".it"),inp=card.querySelector(a=="vadd"?".vurl":".vlink"),raw=inp.value.trim(),pv=parseVimeo(raw);
+if(!pv){say("That doesn’t look like a Vimeo video link. Copy it from the video’s Share button or the address bar, e.g. https://vimeo.com/123456789");inp.focus();return}
+t.disabled=true;say("Checking the video on Vimeo…");const meta=await vimeoMeta(raw,pv);t.disabled=false;
+if(a=="vadd"){const ti=card.querySelector(".vtitle");bl[bi].items.push({k:"vimeo",...meta,title:(ti&&ti.value.trim())||""});inp.value="";if(ti)ti.value=""}
+else{const it=bl[bi].items[j];Object.assign(it,meta)}
+drawEd();touch();say(meta.thumb?"Video added.":"Video added. (Vimeo didn’t share its details, so it uses a 16:9 frame; if it’s private, check its embed settings.)")}
+else if(a=="addmix")pick("mix",bi);else if(a=="mixrp")pick("mixrp",bi,j);else if(a=="imgrp")pick("imgrp",bi,j);else if(a=="vidup")pick("vid",bi);else if(a=="audup")pick("aud",bi);
 else if(a=="imgl"||a=="imgr"){const it=bl[bi].items,k=a=="imgl"?j-1:j+1;[it[j],it[k]]=[it[k],it[j]];drawEd();touch()}
-else if(a=="imgrm"){if(confirm("Remove this image?")){const m=bl[bi].items.splice(j,1)[0];trash([m.id]);if(E.doc.cover&&E.doc.cover.id==m.id)E.doc.cover=null;drawEd();touch()}}
+else if(a=="imgrm"){if(confirm(/^vi/.test(bl[bi].items[j].k||"")?"Remove this video?":"Remove this image?")){const m=bl[bi].items.splice(j,1)[0];trash([m.id]);(m.srcs||[]).forEach(x=>trash([x.id]));if(m.poster)trash([m.poster.id]);if(E.doc.cover&&E.doc.cover.id==m.id)E.doc.cover=null;drawEd();touch()}}
 else if(a=="imgcov"){const m=bl[bi].items[j];E.doc.cover=E.doc.cover&&E.doc.cover.id==m.id?null:{id:m.id,url:m.url,w:m.w,h:m.h};drawEd();touch()}
 else if(a=="crop")doCrop(bi,j);
+else if(a=="mixthumb"){const m=bl[bi].items[j],vd=t.closest(".it").querySelector("video"),c=document.createElement("canvas"),s=Math.min(1,1280/Math.max(m.w,m.h));c.width=Math.round(m.w*s);c.height=Math.round(m.h*s);c.getContext("2d").drawImage(vd,0,0,c.width,c.height);
+try{say("Saving thumbnail\u2026");const bo=await new Promise(r=>c.toBlob(r,"image/webp",.85)),u=await upBlob(bo,"thumbnail");if(m.poster)trash([m.poster.id]);m.poster={id:u.id,url:u.url};drawEd();touch();say("Thumbnail updated.")}catch(er){say(er.message)}}
 else if(a=="usethumb"){const b=bl[bi],card=t.closest(".bk"),vd=card.querySelector("video"),c=document.createElement("canvas"),s=Math.min(1,1280/Math.max(b.w,b.h));c.width=Math.round(b.w*s);c.height=Math.round(b.h*s);c.getContext("2d").drawImage(vd,0,0,c.width,c.height);
 try{say("Saving thumbnail\u2026");const bo=await new Promise(r=>c.toBlob(r,"image/webp",.85)),u=await upBlob(bo,"thumbnail");if(b.poster)trash([b.poster.id]);b.poster={id:u.id,url:u.url};drawEd();touch();say("Thumbnail updated.")}catch(er){say(er.message)}}});
 document.addEventListener("input",e=>{const t=e.target;if(!ED||!t.closest||!t.closest("#ed"))return;if(t.dataset.e=="seek"){const v=t.closest(".bk").querySelector("video");v.currentTime=+t.value;return}
-if(t.id=="optw"){ED.doc.opts.webm=t.checked;touch();return}const f=t.dataset.f,k=t.closest(".bk");if(!f||!k)return;ED.doc.blocks[+k.dataset.i][f]=t.value;touch()});
+if(t.id=="optw"){ED.doc.opts.webm=t.checked;touch();return}if(t.dataset.vf){const k=t.closest(".bk"),it=t.closest(".it");ED.doc.blocks[+k.dataset.i].items[+it.dataset.j][t.dataset.vf]=t.value;touch();return}const f=t.dataset.f,k=t.closest(".bk");if(!f||!k)return;ED.doc.blocks[+k.dataset.i][f]=t.value;touch()});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.closest&&e.target.closest("#ed")&&e.target.matches(".vurl,.vtitle,.vlink")){e.preventDefault();const b=e.target.closest(e.target.matches(".vlink")?".it":".bk").querySelector(e.target.matches(".vlink")?"[data-e=vupd]":"[data-e=vadd]");if(b)b.click()}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id=="fi"&&ED){onFiles([...t.files]);return}if(ED&&t.dataset&&t.dataset.f=="layout"){ED.doc.blocks[+t.closest(".bk").dataset.i].layout=t.value;touch()}});
 let dragI=-1;document.addEventListener("dragstart",e=>{const h=e.target.closest&&e.target.closest("#ed .bh2");if(h){dragI=+h.closest(".bk").dataset.i;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","b")}});
 document.addEventListener("dragover",e=>{if(dragI>=0&&e.target.closest&&e.target.closest("#ed .bk"))e.preventDefault()});
 document.addEventListener("drop",e=>{const k=e.target.closest&&e.target.closest("#ed .bk");if(k&&dragI>=0&&ED){e.preventDefault();const to=+k.dataset.i,[m]=ED.doc.blocks.splice(dragI,1);ED.doc.blocks.splice(to,0,m);dragI=-1;drawEd();touch()}});
 async function publish(un){const E=ED;if(!un&&!renderBlocks(E.doc.blocks).trim()){say("Add some content before publishing.");return}
 await saveDraft();say(un?"Unpublishing\u2026":"Publishing\u2026");const prev=JSON.stringify(PUB);
-try{if(un)delete PUB[E.slug];else PUB[E.slug]={blocks:clone(E.doc.blocks),cover:E.doc.cover||null,at:Date.now()};
+try{if(ADMIN.kind=="vercel"){const j=await api(un?{action:"unpublish",slug:E.slug}:{action:"publish",slug:E.slug,doc:{blocks:clone(E.doc.blocks),cover:E.doc.cover||null}});for(const k in PUB)delete PUB[k];Object.assign(PUB,j.projects||{});say(un?"Project unpublished.":"Published \u2713 \u2014 the live project page is updated.");pubState();const keep=JSON.stringify(PUB)+JSON.stringify(E.doc.blocks);for(const id of E.doc.trash.splice(0)){if(!keep.includes(id)){try{await ADMIN.a.delete(id)}catch(_){}}}touch();return}
+if(un)delete PUB[E.slug];else PUB[E.slug]={blocks:clone(E.doc.blocks),cover:E.doc.cover||null,at:Date.now()};
 const json=JSON.stringify(PUB).replace(/</g,"\\u003c"),html=SRC.replace(RE_MD,()=>'<script type="application/json" id="media-data">'+json+'<\/script>');await ADMIN.r.publish(html);
 say(un?"Project unpublished.":"Published \u2713 \u2014 the live case study is updated.");pubState();
 const keep=JSON.stringify(PUB)+JSON.stringify(E.doc.blocks);let n=0;for(const id of E.doc.trash.splice(0)){if(!keep.includes(id)){try{await ADMIN.a.delete(id)}catch(_){}}}touch()}
@@ -539,7 +722,7 @@ addEventListener("beforeunload",e=>{if(ED&&ED.dirty){e.preventDefault();e.return
 addEventListener("hashchange",()=>{if(hold){hold=false;return}if(ED&&ED.dirty){if(!confirm("You have changes that haven\u2019t been saved yet. Leave this page? (Your draft will still be saved if you leave.)")){hold=true;location.hash=lastHash;return}saveDraft()}lastHash=location.hash;route()});
 function contact(){return`<div class="view page"><div class="wrap"><h1>Contact Thato Makhafola</h1><div class="cgrid">
 <dl style="margin:0"><dt>Email</dt><dd><a href="mailto:thatomakhafola@gmail.com">thatomakhafola@gmail.com</a></dd><dt>Location</dt><dd>Johannesburg, Gauteng</dd><dt>Behance</dt><dd><a href="https://www.behance.net/ThatoMakhafola" target="_blank" rel="noopener">behance.net/ThatoMakhafola</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/thatomakhafola/" target="_blank" rel="noopener noreferrer">linkedin.com/in/thatomakhafola</a></dd></dl>
-<div><form id="cf" novalidate>${[["name","Name","text",1],["email","Email","email",1],["phone","Phone","tel",0],["subject","Subject","text",1]].map(f=>`<div class="f"><label for="${f[0]}">${f[1]}</label><input id="${f[0]}" name="${f[0]}" type="${f[2]}" ${f[3]?"required":""} autocomplete="off"><div class="err" id="e-${f[0]}" aria-live="polite"></div></div>`).join("")}
+<div><form id="cf" novalidate>${IN_PREVIEW?`<p class="fm" style="margin:0 0 28px">${PREVIEW_NOTE}</p>`:""}${[["name","Name","text",1],["email","Email","email",1],["phone","Phone","tel",0],["subject","Subject","text",1]].map(f=>`<div class="f"><label for="${f[0]}">${f[1]}</label><input id="${f[0]}" name="${f[0]}" type="${f[2]}" ${f[3]?"required":""} autocomplete="off"><div class="err" id="e-${f[0]}" aria-live="polite"></div></div>`).join("")}
 <div class="f"><label for="message">Message</label><textarea id="message" name="message" required></textarea><div class="err" id="e-message" aria-live="polite"></div></div>
 <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn" id="sb" type="submit" style="width:100%;justify-content:center;padding:22px">Send message</button>
@@ -554,6 +737,7 @@ el.setAttribute("aria-invalid",!!m);document.getElementById("e-"+k).textContent=
 if(bad)return;
 const d=new FormData(f);btn.disabled=true;btn.textContent="Sending\u2026";
 const fail=t=>{show(t||"Sorry, your message could not be sent. Please try again.","err");btn.disabled=false;btn.textContent=lab};
+if(IN_PREVIEW){btn.disabled=false;btn.textContent=lab;fm.className="fm fm-err";fm.innerHTML=PREVIEW_NOTE;fm.hidden=false;return}
 if(!CONTACT_API){fail(NO_API);return}
 const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
 fetch(CONTACT_API,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.get("name"),email:d.get("email"),phone:d.get("phone")||"",subject:d.get("subject"),message:d.get("message"),_honey:d.get("_honey")||""})})
@@ -563,7 +747,7 @@ else if(!(j&&"ok" in j))fail(NO_API)
 else fail(j.error?"Sorry, your message could not be sent. "+j.error:"")}).catch(e=>{clearTimeout(to);fail(e&&e.name=="AbortError"?"Sorry, your message could not be sent. The request timed out. Please try again.":NO_API)})})}
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
 function route(){if(typeof setMenu=="function")setMenu(false);const h=location.hash.slice(1)||"home";let n="home";if(!h.startsWith("edit-")){if(ED)clearTimeout(ED.timer);ED=null}
-if(h=="editor"||h.startsWith("edit-")){n="work";editorRoute(h)}
+if(h=="editor"||h=="admin"||h.startsWith("edit-")){n="work";editorRoute(h)}
 else if(h=="all-work"||h=="work"){app.innerHTML=gallery();n="work";fill("all")}
 else if(h=="contact"){app.innerHTML=contact();n="contact";wireContact()}
 else if(h.startsWith("project-")){app.innerHTML=project(h.slice(8));n="work"}
@@ -577,6 +761,7 @@ document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a
 const bg=document.querySelector(".burger");function setMenu(o){document.body.classList.toggle("menu-open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")}
 addEventListener("keydown",e=>{if(e.key=="Escape")setMenu(false)});
 document.addEventListener("click",e=>{if(e.target.closest(".burger"))setMenu(!document.body.classList.contains("menu-open"));else if(e.target.closest("#menu a,.close")||e.target===document.body)setMenu(false);const cv=e.target.closest("[data-cv]");if(cv){e.preventDefault();downloadCV()}const s=e.target.closest("[data-scroll]");if(s)document.getElementById(s.dataset.scroll).scrollIntoView({behavior:"smooth"});
+if(e.target.closest('[data-a="logout"]')){setPw("");ADMIN=null;const l=document.querySelector('.copy a[href="#editor"]');if(l){l.previousSibling&&l.previousSibling.nodeType==3&&l.previousSibling.remove();l.remove()}location.hash="#home"}
 const c=e.target.closest(".chip");if(c){document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));fill(c.dataset.f)}});
 route();
 (function(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;const c=document.getElementById("cur"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let x=0,y=0,cx=0,cy=0,raf=0,seen=false;

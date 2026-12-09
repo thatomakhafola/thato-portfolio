@@ -2,5 +2,8 @@
   "name": "thato-makhafola-portfolio",
   "private": true,
   "version": "1.0.0",
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
 }
