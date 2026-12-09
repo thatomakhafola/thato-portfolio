@@ -108,12 +108,12 @@ footer h2{margin-bottom:28px}footer h4{margin:0 0 8px;font-size:.75rem;letter-sp
 .tile .thumb{aspect-ratio:4/5}.tile .thumb{transition:transform .5s}.tile:hover .thumb{transform:scale(.985)}
 .tile figcaption{display:flex;justify-content:space-between;padding:10px 2px;font-size:.9rem}.tile figcaption span{color:var(--mut)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:48px 0;padding:28px 0;border-block:1px solid var(--line)}
-.facts b{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:4px}
+.facts.f6{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.facts b{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:4px}
 .cs h3{font-size:1.5rem;margin:48px 0 12px}.cs p{max-width:680px;color:var(--mut)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.gal .thumb:first-child,.gal .thumb.wide{grid-column:1/-1;aspect-ratio:16/8}
 .gal .thumb.gi{overflow:hidden;background:var(--soft2)}.gal .thumb.gi img{width:100%;height:100%;object-fit:cover;display:block}
 .gtx{margin-top:28px}.cvids{display:grid;gap:20px;margin-top:20px}.cvids .vg,.cvids .bmx{margin:0}
-.cs .vsec{margin-top:clamp(56px,7vw,96px);padding:0}.cs .vsec>h3{margin-top:0}.vsec .cvids{gap:clamp(48px,6vw,96px);margin-top:clamp(24px,3vw,36px)}.vsec .vg{gap:clamp(48px,6vw,96px)}.vsec .vmi figcaption{margin-top:16px;font-size:1rem}
+.cs .isec{padding:0;margin:0}.cs .vsec{margin-top:clamp(56px,7vw,96px);padding:0}.cs .vsec>h3{margin-top:0}.vsec .cvids{gap:clamp(48px,6vw,96px);margin-top:clamp(24px,3vw,36px)}.vsec .vg{gap:clamp(48px,6vw,96px)}.vsec .vmi figcaption{margin-top:16px;font-size:1rem}
 .bk.pin{border-style:solid}.bk.pin .bh2{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .pn{display:flex;justify-content:space-between;margin-top:80px;padding-top:28px;border-top:1px solid var(--line);gap:16px}
 .pn a{font-size:1.1rem;font-weight:600}.pn small{display:block;color:var(--mut);font-weight:400;font-size:.8rem}
@@ -507,7 +507,7 @@ function fill(f){document.getElementById("mas").innerHTML=P.filter(p=>f=="all"||
 function project(s){const i=P.findIndex(p=>p.slug==s);if(i<0)return home();const p=P[i],a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];
 return`<div class="view page cs"><div class="wrap"><p class="eyebrow">${p.client}</p><h1 style="font-size:clamp(2.4rem,7vw,5.5rem)">${p.campaign}</h1>
 <div class="thumb" style="aspect-ratio:16/8;margin-top:40px" role="img" aria-label="${p.title} hero image">${cov(p)||`<i>${esc(p.brand)} ${esc(p.campaign)}</i>`}</div>
-<div class="facts">${[["Client",p.client],["Agency",p.agency],["Tools",p.tools],["Year",p.year],["Category",p.category]].map(f=>`<div><b>${f[0]}</b>${esc(f[1])}</div>`).join("")}</div>
+<div class="facts f6">${[["Client",p.client],["Role",p.role],["Agency",p.agency],["Tools",p.tools],["Year",p.year],["Category",p.category]].filter(f=>f[1]&&!/to be confirmed/i.test(f[1])).map(f=>`<div><b>${f[0]}</b>${esc(f[1])}</div>`).join("")}</div>
 ${caseBody(p)}
 <div class="pn"><a href="#project-${a.slug}"><small>← Previous</small><b>${esc(a.brand)}</b> <span style="font-weight:500">${esc(a.campaign)}</span></a><a href="#project-${b.slug}" style="text-align:right"><small>Next →</small><b>${esc(b.brand)}</b> <span style="font-weight:500">${esc(b.campaign)}</span></a></div></div></div>`}
 function about(){const sk=["Adobe Photoshop","Adobe Illustrator","Adobe InDesign","Adobe After Effects","Adobe Premiere Pro","Motion Graphics","Video Editing","Digital Design","Print Design","Social Media Design","DOOH","Campaign Rollout","Brand Guidelines","AI Assisted Design"],bs=["Microsoft Word","Microsoft PowerPoint","Concept Development","Creative Thinking","Results Orientation","Team Collaboration"],pl=a=>`<div class="pills rv">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
@@ -570,12 +570,11 @@ else if(b.t=="vid"){if(b.srcs&&b.srcs.length)vl.push({k:"vid",...b})}
 else if(b.t=="vimeo")(b.items||[]).forEach(m=>{if(m.k=="vid"?m.srcs&&m.srcs.length:m.vid)vl.push(m)});
 else txt.push(renderBlocks([b]))}
 const vc=vl.length,vids=vc?[`<div class="vg full">${vl.map(vidFig).join("")}</div>`]:[];
-let g="";if(!media.length){g=`<div class="gal">${[1,2,3].map(n=>`<div class="thumb${n==1?" wide":""}" role="img" aria-label="${esc(p.title)} gallery placeholder ${n}"><i>Image ${n}</i></div>`).join("")}</div>`}
-else{let row=[];const flush=()=>{if(row.length){g+=`<div class="mgr two">${row.join("")}</div>`;row=[]}};
-media.forEach((m,x)=>{const h=mediaItem(m,p,x+1);if(m.size=="half"){row.push(h);if(row.length==2)flush()}else{flush();g+=`<div class="mgr one">${h}</div>`}});flush();g=`<div class="mg">${g}</div>`}
+let g="";if(media.length){let row=[];const flush=()=>{if(row.length){g+=`<div class="mgr two">${row.join("")}</div>`;row=[]}};
+media.forEach((m,x)=>{const h=mediaItem(m,p,x+1);if(m.size=="half"){row.push(h);if(row.length==2)flush()}else{flush();g+=`<div class="mgr one">${h}</div>`}});flush();g=`<section class="isec" aria-label="Image Gallery"><h3>Image Gallery</h3><div class="mg">${g}</div></section>`}
 return`${g}${txt.join("").trim()?`<div class="cb gtx">${txt.join("")}</div>`:""}${vc?`<section class="vsec" aria-label="Video Gallery"><h3>Video Gallery</h3><div class="cvids">${vids.join("")}</div></section>`:""}`}
 function caseBody(p){const e=PUB[p.slug];
-return`<h3>Overview</h3>${paras(p.desc)}<h3>Challenge</h3>${paras(p.challenge)}<h3>Solution</h3>${paras(p.solution)}<h3>Results</h3>${paras(p.outcome)}<h3>Gallery</h3>${galleryHTML(p,e&&e.blocks)}`}
+return`<h3>Overview</h3>${paras(p.desc)}<h3>Challenge</h3>${paras(p.challenge)}<h3>Solution</h3>${paras(p.solution)}<h3>Results</h3>${paras(p.outcome)}${galleryHTML(p,e&&e.blocks)}`}
 /* ---------- editor (owner only) ---------- */
 let ADMIN=null,ADMIN_RESOLVED=false,ED=null,SAVEQ=Promise.resolve(),PEND=null;
 /* The editor saves to the live website's own storage (Vercel Blob) through /api/content and /api/upload.
@@ -627,14 +626,14 @@ else rest.push(b)});
 mi.forEach((m,x)=>{if(!m.size)m.size=x%3==0?"full":"half"});doc.blocks=[...rest,{t:"mix",pin:"media",layout:"gal",items:mi},{t:"vimeo",layout:"full",items:vi}]}doc.trash=doc.trash||[];doc.opts=doc.opts||{webm:false};
 ED={slug,p,doc,dirty:false,v:0,timer:0,prev:false};
 app.innerHTML=`<div class="view page"><div class="wrap ed" id="ed"><div class="etop"><div><a class="more" href="#editor">\u2190 All projects</a><h1 style="font-size:clamp(1.8rem,4vw,3rem);margin-top:12px">${esc(p.title)}</h1></div><div class="ea"><span class="est" id="est">Draft ready</span><button data-e="prev">Preview</button><button data-e="save">Save draft</button><button data-e="pub" class="pbtn">Publish</button><button data-e="unpub" id="eun">Unpublish</button></div></div>
-<p class="bm0" style="margin-top:8px">Images fill the project gallery in order. Videos (uploaded MP4s and Vimeo links) go in the Video Gallery panel; they appear in a Video Gallery section under the images, before Previous/Next. It stays hidden while a project has no videos.</p><p class="emsg" id="emsg" role="status"></p><div id="edm"></div>
+<p class="bm0" style="margin-top:8px">Images (as many as you like) appear in the Image Gallery under Results, in your order: Full width or Half (two side by side). Videos (uploaded MP4s and Vimeo links) go in the Video Gallery panel; they appear in a Video Gallery section under the images, before Previous/Next. Each gallery stays hidden while it is empty.</p><p class="emsg" id="emsg" role="status"></p><div id="edm"></div>
 <div class="eadd" id="eadd"><b>Add extra (shown under the gallery)</b>${["h","p","aud"].map(t=>`<button data-e="add" data-t="${t}">+ ${BT[t]}</button>`).join("")}</div>
 <input type="file" id="fi" hidden></div></div>`;drawEd();pubState()}
 function pubState(){const e=document.getElementById("eun");if(e)e.hidden=!PUB[ED.slug];const b=document.querySelector(".pbtn");if(b)b.textContent=PUB[ED.slug]?"Publish changes":"Publish"}
 function touch(){if(!ED)return;ED.dirty=true;ED.v++;setSt("Unsaved changes","warn");clearTimeout(ED.timer);ED.timer=setTimeout(saveDraft,1500)}
 function saveDraft(){if(!ED)return Promise.resolve();const E=ED;clearTimeout(E.timer);SAVEQ=SAVEQ.then(async()=>{const v=E.v;setSt("Saving\u2026");try{await ADMIN.d.doc("drafts/"+E.slug).set({...clone(E.doc),updated:Date.now()});if(E.v==v){E.dirty=false;setSt("Draft saved "+stamp(),"ok")}else setSt("Unsaved changes","warn")}catch(err){setSt("Couldn\u2019t save draft: "+((err&&(err.code||err.message))||"error"),"bad")}});return SAVEQ}
 function drawEd(){const E=ED,box=document.getElementById("edm"),add=document.getElementById("eadd");const pv=document.querySelector('[data-e=prev]');if(pv)pv.textContent=E.prev?"Back to editing":"Preview";
-if(E.prev){add.hidden=true;box.innerHTML=E.doc.blocks.length?`<div class="cb prev"><h3>Gallery</h3>${galleryHTML(E.p,E.doc.blocks)}</div>`:'<p class="mq">Nothing to preview yet.</p>';return}
+if(E.prev){add.hidden=true;box.innerHTML=E.doc.blocks.length?`<div class="cb prev">${galleryHTML(E.p,E.doc.blocks)||'<p class="mq">No images or videos yet.</p>'}</div>`:'<p class="mq">Nothing to preview yet.</p>';return}
 add.hidden=false;box.innerHTML=E.doc.blocks.map(blockCard).join("")||'<p class="mq">No content yet. Add a heading, text, images, video or audio below.</p>'}
 function blockCard(b,i,a){const n=a.length,sel=(f,o,v)=>`<label>${f}<select data-f="layout">${o.map(([k,l])=>`<option value="${k}" ${v==k?"selected":""}>${l}</option>`).join("")}</select></label>`;let body="";
 if(b.t=="h")body=`<input class="fi" data-f="text" value="${esc(b.text)}" placeholder="Heading">`;
