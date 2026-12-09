@@ -55,3 +55,32 @@ export async function removeMedia(urls) {
   if (ok.length) await del(ok);
   return ok.length;
 }
+
+// Vercel runs plain (non-framework) functions with the classic Node signature (req, res).
+// This adapter turns that into a standard Request and writes the Response back.
+export const nodeHandler = fn => async (req, res) => {
+  try {
+    const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0];
+    const url = `${proto}://${req.headers.host || "localhost"}${req.url}`;
+    let body;
+    if (!["GET", "HEAD"].includes(req.method)) {
+      let b;
+      try { b = req.body; } catch { b = undefined; }
+      if (b === undefined || b === null) { const chunks = []; for await (const c of req) chunks.push(c); b = Buffer.concat(chunks); }
+      body = typeof b === "string" || Buffer.isBuffer(b) ? b : JSON.stringify(b);
+    }
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) {
+      if (v == null || ["content-length", "transfer-encoding", "connection"].includes(k)) continue;
+      headers.set(k, Array.isArray(v) ? v.join(", ") : String(v));
+    }
+    const out = await fn(new Request(url, { method: req.method, headers, body }));
+    res.statusCode = out.status;
+    out.headers.forEach((v, k) => res.setHeader(k, v));
+    res.end(Buffer.from(await out.arrayBuffer()));
+  } catch (e) {
+    console.error("handler error", e && e.message);
+    res.statusCode = 500; res.setHeader("content-type", "application/json");
+    res.end(JSON.stringify({ ok: false, error: "Server error: " + ((e && e.message) || "unknown") }));
+  }
+};

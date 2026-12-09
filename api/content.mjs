@@ -2,12 +2,12 @@
 // GET  /api/content?status=1   -> whether storage and password are set up (never shows secrets)
 // GET  /api/content?drafts=1   -> all drafts (admin only)
 // POST /api/content            -> admin actions: login | save | publish | unpublish | delete-media
-import { configured, isAdmin, json, readDoc, writeDoc, removeMedia } from "./_store.mjs";
+import { configured, isAdmin, json, readDoc, writeDoc, removeMedia, nodeHandler } from "./_store.mjs";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const empty = () => ({ projects: {}, updated: 0 });
 
-export default async function handler(request) {
+async function handle(request) {
   const url = new URL(request.url);
   try {
     if (request.method === "GET") {
@@ -60,3 +60,5 @@ export default async function handler(request) {
     return json({ ok: false, error: "Server error: " + ((e && e.message) || "unknown") }, 500);
   }
 }
+
+export default nodeHandler(handle);
